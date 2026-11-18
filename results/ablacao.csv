@@ -1,0 +1,2 @@
+configuracao,recall@5,ic95,recall@5_multi_hop,MRR,cobertura_total,recusa_correta,recusa_indevida,cos_top1_resp,cos_top1_sem,latencia_rec_ms,EX,recusa_llm_correta,latencia_total_s
+bge_m3,0.9479166666666666,[0.86; 1.00],0.9404761904761905,0.90625,0.875,0.5,0.375,0.48473125,0.455225,8.384540444239974,0.375,0.0,0.8987642400898039
