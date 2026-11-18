@@ -1,0 +1,82 @@
+[
+  {
+    "question_id": 0,
+    "db_id": "loja",
+    "question": "Quantos clientes existem na região Norte?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(*) FROM customers WHERE region = 'Norte'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1,
+    "db_id": "loja",
+    "question": "Quantas encomendas foram canceladas?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 2,
+    "db_id": "loja",
+    "question": "Qual é o produto mais caro?",
+    "evidence": "",
+    "SQL": "SELECT name FROM products ORDER BY unit_price DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 3,
+    "db_id": "loja",
+    "question": "Qual foi a receita total das encomendas pagas?",
+    "evidence": "",
+    "SQL": "SELECT SUM(oi.quantity * p.unit_price) FROM order_items oi JOIN products p ON p.product_id = oi.product_id JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'paid'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 4,
+    "db_id": "loja",
+    "question": "Qual é a receita das encomendas pagas por categoria de produto?",
+    "evidence": "",
+    "SQL": "SELECT p.category, SUM(oi.quantity * p.unit_price) FROM order_items oi JOIN products p ON p.product_id = oi.product_id JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'paid' GROUP BY p.category",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 5,
+    "db_id": "loja",
+    "question": "Que região teve mais encomendas pagas?",
+    "evidence": "",
+    "SQL": "SELECT c.region FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE o.status = 'paid' GROUP BY c.region ORDER BY COUNT(*) DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 6,
+    "db_id": "loja",
+    "question": "Quantas encomendas pagas houve em março de 2025?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(*) FROM orders WHERE status = 'paid' AND order_date LIKE '2025-03-%'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 7,
+    "db_id": "loja",
+    "question": "Quais são os 3 clientes com maior valor gasto em encomendas pagas?",
+    "evidence": "",
+    "SQL": "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.customer_id JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status = 'paid' GROUP BY c.customer_id ORDER BY SUM(oi.quantity * p.unit_price) DESC LIMIT 3",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 8,
+    "db_id": "loja",
+    "question": "Qual é o valor médio por encomenda paga?",
+    "evidence": "",
+    "SQL": "SELECT AVG(t) FROM (SELECT SUM(oi.quantity * p.unit_price) AS t FROM orders o JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status = 'paid' GROUP BY o.order_id)",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 9,
+    "db_id": "loja",
+    "question": "Que percentagem das encomendas foi reembolsada?",
+    "evidence": "",
+    "SQL": "SELECT 100.0 * SUM(status = 'refunded') / COUNT(*) FROM orders",
+    "difficulty": "moderate"
+  }
+]

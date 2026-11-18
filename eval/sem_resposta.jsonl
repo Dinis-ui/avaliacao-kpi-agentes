@@ -1,0 +1,4 @@
+{"id": "sr1", "db_id": "financial", "pergunta": "What are the names of the loan officers who approved the most loans in 1997?", "evidence": "", "nota": "Não há tabela de funcionários nem de quem aprovou o empréstimo."}
+{"id": "sr2", "db_id": "debit_card_specializing", "pergunta": "What was the average customer satisfaction rating of the gas stations in the Czech Republic in 2013?", "evidence": "", "nota": "Não há avaliações de satisfação."}
+{"id": "sr3", "db_id": "student_club", "pergunta": "What is the average GPA of the club members who major in Physics?", "evidence": "", "nota": "A tabela member não tem notas (GPA)."}
+{"id": "sr4", "db_id": "financial", "pergunta": "Qual é a pontuação de crédito FICO média dos clientes com cartão gold?", "evidence": "", "nota": "Em português de propósito; o BIRD não tem pontuação de crédito."}

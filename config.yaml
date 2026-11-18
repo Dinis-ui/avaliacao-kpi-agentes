@@ -1,0 +1,79 @@
+# Configuração do RAG estruturado do bloco C (P2 BI-Copilot).
+# Nada de valores fixos no código: tudo o que muda numa ablação está aqui.
+
+seed: 42
+
+dados:
+  # Pasta do BIRD com dev.json e dev_databases/. No servidor da UC as bases vêm num zip
+  # (/srv/meic-ia/dados/bird/dev_20240627/dev_databases.zip): extraem-se só as 3 bases
+  # para ~/bird_dev (ver README). "auto" procura dentro de $MEIC_DADOS.
+  bird_dir: ~/bird_dev
+  bases: [financial, debit_card_specializing, student_club]   # 3 bases de negócio do BIRD dev
+  processed_dir: data/processed
+  index_dir: data/index
+
+chunking:
+  linhas_exemplo: 3            # linhas de exemplo por tabela (guia, bloco C)
+  max_valores_distintos: 25    # coluna TEXT com <= 25 valores distintos = coluna categórica
+  max_chars_valor: 40
+
+embeddings:
+  # Variantes comparadas na ablação [S02·d18]. A primeira é a de referência.
+  variantes:
+    e5_com_prefixos:
+      tipo: sentence_transformers
+      modelo: intfloat/multilingual-e5-base
+      prefixo_query: "query: "
+      prefixo_passage: "passage: "
+    e5_sem_prefixos:
+      tipo: sentence_transformers
+      modelo: intfloat/multilingual-e5-base
+      prefixo_query: ""
+      prefixo_passage: ""
+    bge_m3:
+      tipo: ollama
+      modelo: bge-m3
+      prefixo_query: ""
+      prefixo_passage: ""
+  batch: 16
+  max_tokens: 512              # janela do e5; o bge-m3 aceita 8192 [S02·d27]
+
+indice:
+  # Qdrant embutido (sem servidor, sem Docker): persistência, payload e filtros [S02·d24].
+  # Nota: o modo embutido faz pesquisa exata; a curva do HNSW mede-se com FAISS (eval/curva_ef.py).
+  colecao_prefixo: esquema
+  hnsw:
+    M: 32
+    ef_construction: 200
+    ef_search: 64
+  curva_ef_search: [8, 16, 32, 48, 64, 96, 128, 192, 256]
+  curva_M: [4, 8, 32]
+  curva_k: 10
+
+recuperacao:
+  k_chunks: 20                 # chunks pedidos ao índice antes de agregar por tabela
+  k_tabelas: 5                 # tabelas que entram no prompt
+  filtrar_por_base: true       # filtro de payload db_id (a base é conhecida na pergunta BIRD)
+  # Cosseno mínimo do 1.º chunk; abaixo disto o sistema recusa («Não encontrei»).
+  # Medido no servidor (13/11/2026): o cos do 1.º chunk é 0,79 com e sem resposta (e5) e
+  # 0,48 / 0,46 (bge-m3), por isso nenhum limiar separa. Fica desligado (0) e a recusa é do LLM.
+  # Valores antigos da ablação: e5 0.80, bge_m3 0.45.
+  limiar_recusa:
+    e5_com_prefixos: 0.0
+    e5_sem_prefixos: 0.0
+    bge_m3: 0.0
+    padrao: 0.0
+
+geracao:
+  modelo: qwen3:8b
+  temperature: 0
+  num_ctx: 8192
+  usar_evidence: true          # o BIRD dá uma "evidence" (conhecimento externo) por pergunta
+  max_linhas: 200
+  timeout_s: 15
+
+avaliacao:
+  testset: eval/testset.jsonl
+  n_respondiveis: 16
+  min_multi_hop: 6             # perguntas cujo SQL de referência usa >= 2 tabelas
+  resultados_dir: results

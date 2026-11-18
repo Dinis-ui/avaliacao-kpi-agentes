@@ -1,0 +1,13 @@
+# Instalar primeiro o torch para CPU (ver README); o Python do servidor não usa a GPU.
+numpy>=1.26
+pyyaml>=6
+qdrant-client>=1.12
+faiss-cpu>=1.8
+sentence-transformers>=3.0
+langchain-ollama>=0.3
+sqlglot>=25
+matplotlib>=3.8
+pytest>=8
+nbformat>=5.9
+nbclient>=0.10
+ipykernel>=6.29
