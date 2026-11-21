@@ -77,3 +77,12 @@ avaliacao:
   n_respondiveis: 16
   min_multi_hop: 6             # perguntas cujo SQL de referência usa >= 2 tabelas
   resultados_dir: results
+
+web:
+  # Documentos recolhidos pelo scraper (recolha_tema.py --saida data/raw/web/<tema>).
+  # Vão para uma coleção à parte (web_<variante>); o índice do esquema não muda.
+  raw_dir: data/raw/web
+  bloco_chars: 1500            # ~375 tokens: cabe na janela de 512 do e5 [S02·d27]
+  sobreposicao: 200
+  min_relevancia: 0.0          # o scraper já filtrou; subir para ser mais exigente
+  colecao_prefixo: web

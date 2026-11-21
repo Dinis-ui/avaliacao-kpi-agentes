@@ -71,6 +71,23 @@ e tem de ser feito commit dele depois da 1.ª corrida no servidor.
 `results/curva_ef_search_*.{csv,png}`. Valores ainda por preencher: este repositório foi
 testado fora do servidor com uma base de demonstração e um embedder de teste.
 
+## Documentos da web (scraper)
+
+Os documentos recolhidos com o scraper `recolha_tema.py` (pasta `scraping/recolha-tema`) gravam-se em
+`data/raw/web/<tema>/documentos.jsonl` e entram no RAG por um módulo à parte, sem mexer no índice do
+esquema:
+
+```bash
+python -m src.web_docs preparar                  # -> data/processed/chunks_web.jsonl (blocos de ~1500 car.)
+python -m src.web_docs indexar e5_com_prefixos   # coleção web_e5_com_prefixos no mesmo Qdrant embutido
+python -m src.web_docs procurar "o que é um KPI?" -k 5
+python -m src.web_docs apagar <id>               # direito ao apagamento (RGPD)
+```
+
+Cada bloco tem os metadados mínimos do guia (`doc_id`, `fonte` = URL, `data_versao`, `acesso`, `hash`)
+mais `titulo`, `url` e `documento`. Configuração na secção `web:` do `config.yaml`. Ainda não entra no
+prompt do gerador de SQL: isso é uma decisão para o Checkpoint 2.
+
 ## Estrutura
 ```
 config.yaml           # modelo, chunking, k, seed — nada fixo no código
