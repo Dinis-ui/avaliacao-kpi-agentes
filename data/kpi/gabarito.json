@@ -1,0 +1,23 @@
+{
+  "empresa_a_loja.xlsx": {
+    "Taxa de conversão": {"sentido": "maior", "categoria": "Clientes"},
+    "Valor médio da encomenda": {"sentido": "maior", "categoria": "Financeiro"},
+    "Custo de aquisição de cliente (CAC)": {"sentido": "menor", "categoria": "Financeiro"},
+    "Taxa de devoluções": {"sentido": "menor", "categoria": "Processos"},
+    "Net Promoter Score (NPS)": {"sentido": "maior", "categoria": "Clientes"},
+    "Taxa de recompra a 12 meses": {"sentido": "maior", "categoria": "Clientes"},
+    "Margem bruta": {"sentido": "maior", "categoria": "Financeiro"},
+    "Prazo médio de entrega": {"sentido": "menor", "categoria": "Processos"},
+    "Horas de formação por trabalhador": {"sentido": "maior", "categoria": "Pessoas"}
+  },
+  "empresa_b_fabrica.csv": {
+    "OEE (eficácia global do equipamento)": {"sentido": "maior", "categoria": "Processos"},
+    "Taxa de defeitos": {"sentido": "menor", "categoria": "Processos"},
+    "Entregas a tempo (OTD)": {"sentido": "maior", "categoria": "Clientes"},
+    "Rotação de stock": {"sentido": "maior", "categoria": "Financeiro"},
+    "Absentismo": {"sentido": "menor", "categoria": "Pessoas"},
+    "Acidentes de trabalho com baixa": {"sentido": "menor", "categoria": "Pessoas"},
+    "Consumo de energia por tonelada": {"sentido": "menor", "categoria": "Processos"},
+    "Margem EBITDA": {"sentido": "maior", "categoria": "Financeiro"}
+  }
+}

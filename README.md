@@ -22,7 +22,7 @@ python -m src.cli perguntar "How many accounts in Prague have a loan?" --db fina
 ```
 
 As corridas longas (`indexar`, `--ex`) fazem-se dentro do `tmux`, no horário de
-`/srv/meic-ia/HORARIO.txt`. Testes sem rede nem Ollama: `pytest -q` (12 testes).
+`/srv/meic-ia/HORARIO.txt`. Testes sem rede nem Ollama: `pytest -q` (25 testes).
 
 ### BIRD no servidor (uma vez)
 As bases do BIRD dev vêm comprimidas em `/srv/meic-ia/dados/bird/dev_20240627/dev_databases.zip`.
@@ -88,10 +88,51 @@ Cada bloco tem os metadados mínimos do guia (`doc_id`, `fonte` = URL, `data_ver
 mais `titulo`, `url` e `documento`. Configuração na secção `web:` do `config.yaml`. Ainda não entra no
 prompt do gerador de SQL: isso é uma decisão para o Checkpoint 2.
 
+## Agente de avaliação de KPIs (pedido do professor, 26/11)
+
+Recebe a **folha de cálculo de KPIs de uma empresa** (.xlsx ou .csv), calcula a nota e diz
+**onde a empresa tem de melhorar para atingir a meta, de acordo com o perfil dela**. Cada empresa
+pode ter KPIs e nomes de colunas diferentes: o agente adapta-se. Não substitui o BI-Copilot.
+
+| Passo | O que faz | Quem faz |
+|---|---|---|
+| 1. Ler | Encontra o cabeçalho e liga cada coluna a *indicador, atual, meta, peso, sentido, unidade, perspetiva* por sinónimos; se não conseguir, pede ao LLM e valida a resposta. O que falta (sentido, perspetiva, peso) é deduzido e marcado com * | `src/kpi/folha.py` |
+| 2. Avaliar | Atingimento por KPI (atual/meta ou meta/atual), nota 0–100, nota final pesada, nota por perspetiva | Python, `src/kpi/avaliar.py` |
+| 3. Perfil | Prioridade = peso × distância à meta × 1,5 se a perspetiva é prioritária no perfil; plano mínimo para chegar à nota alvo | Python |
+| 4. Recuperar | Para os 3 KPIs prioritários, procura no RAG (coleção `web_<variante>`) como os melhorar | `src/web_docs.py` |
+| 5. Gerar | qwen3:8b escreve diagnóstico e ações em JSON, citando as fontes [F1]… | `src/kpi/agente.py` |
+| 6. Verificar e corrigir | Código confirma KPIs certos, fontes existentes e nenhum número inventado; se falhar, devolve os erros ao LLM (até 3 tentativas) | `src/kpi/agente.py` |
+
+Os números nunca são calculados pelo LLM.
+
+**Folha:** uma linha por KPI. Perfil na aba «Perfil» do .xlsx (ou em `<nome>.perfil.csv`), com
+`Empresa`, `Setor`, `Dimensão`, `Prioridade` e `Nota alvo`. Exemplos (empresas **fictícias**):
+`data/kpi/empresa_a_loja.xlsx` (loja online) e `data/kpi/empresa_b_fabrica.csv` (fábrica, sem coluna de sentido).
+
+```bash
+# 1) base de conhecimento sobre KPIs (scraper, uma vez; ver scraping/recolha-tema)
+python recolha_tema.py "indicador-chave de desempenho" --profundidade 1 --max-docs 300 \
+    --saida ~/rag-56356-bi-copilot/data/raw/web/kpi
+python -m src.web_docs preparar && python -m src.web_docs indexar bge_m3
+
+# 2) avaliar uma empresa
+python -m src.kpi avaliar data/kpi/empresa_a_loja.xlsx --so-nota   # só a nota (sem Ollama)
+python -m src.kpi avaliar data/kpi/empresa_a_loja.xlsx             # + recomendações com fontes
+python -m src.kpi avaliar data/kpi/empresa_b_fabrica.csv --nota-alvo 90
+
+# 3) avaliação preliminar (Checkpoint 2)
+python eval/avaliar_kpi.py          # leitura das folhas + efeito do perfil
+python eval/avaliar_kpi.py --llm    # + agente: verificação, tentativas, fontes, latência
+```
+Saída: `results/kpi/<folha>.md` (relatório) e `.json` (inclui o traço de cada passo do agente).
+Ainda não lê fotos da folha: o qwen3:8b não lê imagens.
+
 ## Estrutura
 ```
 config.yaml           # modelo, chunking, k, seed — nada fixo no código
-src/                  # ingest, chunk, index, retrieve, generate, cli
+src/                  # ingest, chunk, index, retrieve, generate, cli, web_docs
+src/kpi/              # agente de avaliação de KPIs (folha, avaliar, agente, cli)
+data/kpi/             # folhas de exemplo (empresas fictícias) + gabarito
 eval/                 # make_testset, testset.jsonl, run_eval, curva_ef
 exemplo_resolvido/    # bloco_c.py e bloco_c.ipynb: InfoNCE, 30,7 GB → 0,96 GB, IVF, HNSW
 conteudos/            # um Markdown por conceito (modelo 3.4) + pergunta à turma
