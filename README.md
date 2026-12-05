@@ -88,51 +88,64 @@ Cada bloco tem os metadados mínimos do guia (`doc_id`, `fonte` = URL, `data_ver
 mais `titulo`, `url` e `documento`. Configuração na secção `web:` do `config.yaml`. Ainda não entra no
 prompt do gerador de SQL: isso é uma decisão para o Checkpoint 2.
 
-## Agente de avaliação de KPIs (pedido do professor, 26/11)
+## Equipa de agentes de avaliação de KPIs (S06 e S08)
 
 Recebe a **folha de cálculo de KPIs de uma empresa** (.xlsx ou .csv), calcula a nota e diz
-**onde a empresa tem de melhorar para atingir a meta, de acordo com o perfil dela**. Cada empresa
-pode ter KPIs e nomes de colunas diferentes: o agente adapta-se. Não substitui o BI-Copilot.
+**onde a empresa tem de melhorar para atingir as metas, de acordo com o perfil dela**. Cada empresa
+pode ter KPIs e nomes de colunas diferentes: o leitor adapta-se. Não substitui o BI-Copilot.
 
-| Passo | O que faz | Quem faz |
+**Empresas (dados reais e públicos, fontes em `data/kpi/FONTES.md`):**
+- `data/kpi/edp_kpis_2025.xlsx`: EDP, 8 KPIs de 2025 contra as metas de 2028 do Plano de Negócios 2026-28.
+- `data/kpi/jeronimo_martins_kpis_2025.csv`: Jerónimo Martins, 12 KPIs de 2025 contra 2024 ou contra as
+  perspetivas para 2025 publicadas pela empresa (não publica metas financeiras). CSV com «;», sem coluna de sentido.
+
+**Ferramentas (S06, `src/ferramentas_kpi.py`)**: `listar_folhas`, `ler_folha`, `avaliar_empresa` (notas
+em Python: o LLM nunca calcula) e `pesquisar_kpi` (RAG sobre os documentos KPI do scraper, coleção
+`web_<variante>`). Só leitura, entradas validadas, erros como texto.
+
+**Agente único (S08, a baseline)**: `src/agente.py` (ciclo pensar → agir → observar, máx. 8 passos,
+trajetórias em `logs/trajetorias.jsonl`) + `src/agente_kpi.py` (ferramentas e regras do projeto).
+**Servidor MCP**: `servidor_mcp.py` (FastMCP, stdio) expõe as mesmas ferramentas; `cliente_mcp.py` testa-o.
+
+**Equipa (S08, `src/equipa_kpi.py`, LangGraph)**: orquestrador → leitor da folha → avaliador → consultor →
+verificador. Figura em `docs/grafo_kpi.md`.
+
+| Agente | O que faz | LLM? |
 |---|---|---|
-| 1. Ler | Encontra o cabeçalho e liga cada coluna a *indicador, atual, meta, peso, sentido, unidade, perspetiva* por sinónimos; se não conseguir, pede ao LLM e valida a resposta. O que falta (sentido, perspetiva, peso) é deduzido e marcado com * | `src/kpi/folha.py` |
-| 2. Avaliar | Atingimento por KPI (atual/meta ou meta/atual), nota 0–100, nota final pesada, nota por perspetiva | Python, `src/kpi/avaliar.py` |
-| 3. Perfil | Prioridade = peso × distância à meta × 1,5 se a perspetiva é prioritária no perfil; plano mínimo para chegar à nota alvo | Python |
-| 4. Recuperar | Para os 3 KPIs prioritários, procura no RAG (coleção `web_<variante>`) como os melhorar | `src/web_docs.py` |
-| 5. Gerar | qwen3:8b escreve diagnóstico e ações em JSON, citando as fontes [F1]… | `src/kpi/agente.py` |
-| 6. Verificar e corrigir | Código confirma KPIs certos, fontes existentes e nenhum número inventado; se falhar, devolve os erros ao LLM (até 3 tentativas) | `src/kpi/agente.py` |
-
-Os números nunca são calculados pelo LLM.
-
-**Folha:** uma linha por KPI. Perfil na aba «Perfil» do .xlsx (ou em `<nome>.perfil.csv`), com
-`Empresa`, `Setor`, `Dimensão`, `Prioridade` e `Nota alvo`. Exemplos (empresas **fictícias**):
-`data/kpi/empresa_a_loja.xlsx` (loja online) e `data/kpi/empresa_b_fabrica.csv` (fábrica, sem coluna de sentido).
+| Orquestrador | Decide uma vez o plano em JSON (que empresa, avaliação, recomendações); depois encaminha em Python | 1 pedido |
+| Leitor da folha | `ler_folha` | não |
+| Avaliador | `avaliar_empresa`: nota de cada KPI, nota final, ordem do que melhorar (perfil) | não |
+| Consultor | `pesquisar_kpi` para os 3 KPIs prioritários; escreve as recomendações com fontes [n] | 1 pedido |
+| Verificador | Números sem fonte, KPIs e fontes inexistentes (Python) + resposta adequada e apoiada no RAG (LLM). Se falhar, volta ao consultor (máx. 1 revisão); depois sai com aviso | 1 pedido |
 
 ```bash
-# 1) base de conhecimento sobre KPIs (scraper, uma vez; ver scraping/recolha-tema)
-python recolha_tema.py "indicador-chave de desempenho" --profundidade 1 --max-docs 300 \
-    --saida ~/rag-56356-bi-copilot/data/raw/web/kpi
+# 0) base de conhecimento sobre KPIs (uma vez): documentos do scraper em data/raw/web/kpi
 python -m src.web_docs preparar && python -m src.web_docs indexar bge_m3
 
-# 2) avaliar uma empresa
-python -m src.kpi avaliar data/kpi/empresa_a_loja.xlsx --so-nota   # só a nota (sem Ollama)
-python -m src.kpi avaliar data/kpi/empresa_a_loja.xlsx             # + recomendações com fontes
-python -m src.kpi avaliar data/kpi/empresa_b_fabrica.csv --nota-alvo 90
+# 1) ferramentas e servidor MCP (sem Ollama)
+python -m src.agente_kpi                                   # fichas das ferramentas
+python cliente_mcp.py kpi                                  # lista tools e resource
+python cliente_mcp.py kpi avaliar_empresa ficheiro=edp_kpis_2025.xlsx
 
-# 3) avaliação preliminar (Checkpoint 2)
-python eval/avaliar_kpi.py          # leitura das folhas + efeito do perfil
-python eval/avaliar_kpi.py --llm    # + agente: verificação, tentativas, fontes, latência
+# 2) agente único e equipa (com Ollama)
+python perguntar_agente.py kpi "Qual é a nota final da EDP e o que deve melhorar primeiro?"
+python perguntar_equipa.py kpi "Qual é a nota final da EDP e o que deve melhorar primeiro?"
+python perguntar_equipa.py kpi --conversa --sessao ana     # conversa com memória
+python ver_grafo.py kpi                                    # docs/grafo_kpi.md
+
+# 3) medir (Checkpoint 2): 10 tarefas em eval/tarefas_kpi.jsonl
+python avaliar_agente.py kpi      # eval/metrica_s5.md
+python comparar_s6.py kpi         # eval/tabela_s6.md (agente único vs equipa)
 ```
-Saída: `results/kpi/<folha>.md` (relatório) e `.json` (inclui o traço de cada passo do agente).
-Ainda não lê fotos da folha: o qwen3:8b não lê imagens.
 
 ## Estrutura
 ```
 config.yaml           # modelo, chunking, k, seed — nada fixo no código
 src/                  # ingest, chunk, index, retrieve, generate, cli, web_docs
-src/kpi/              # agente de avaliação de KPIs (folha, avaliar, agente, cli)
-data/kpi/             # folhas de exemplo (empresas fictícias) + gabarito
+                      # ferramentas(_kpi), agente(_kpi), equipa(_kpi): ferramentas, agente e equipa (S06, S08)
+*.py na raiz          # servidor_mcp, cliente_mcp, perguntar_agente, perguntar_equipa, ver_grafo, avaliar_agente, comparar_s6
+data/kpi/             # folhas reais da EDP e da Jerónimo Martins + FONTES.md
+docs/                 # grafo_kpi.md (figura da equipa)
 eval/                 # make_testset, testset.jsonl, run_eval, curva_ef
 exemplo_resolvido/    # bloco_c.py e bloco_c.ipynb: InfoNCE, 30,7 GB → 0,96 GB, IVF, HNSW
 conteudos/            # um Markdown por conceito (modelo 3.4) + pergunta à turma

@@ -1,0 +1,10 @@
+{"id": 1, "tarefa": "Que folhas de empresas posso avaliar?", "ferramentas": ["listar_folhas"], "contem": ["edp", "jeronimo"]}
+{"id": 2, "tarefa": "Que KPIs tem a folha da EDP?", "ferramentas": ["ler_folha"], "contem": ["EBITDA", "emiss"]}
+{"id": 3, "tarefa": "Qual é a nota final da EDP?", "ferramentas": ["avaliar_empresa"], "contem": ["88,9"]}
+{"id": 4, "tarefa": "Qual é a nota final da Jerónimo Martins?", "ferramentas": ["avaliar_empresa"], "contem": ["93,6"]}
+{"id": 5, "tarefa": "Que KPI da EDP deve ser melhorado primeiro?", "ferramentas": ["avaliar_empresa"], "contem": ["emiss"]}
+{"id": 6, "tarefa": "Na Jerónimo Martins, que KPI ficou mais longe do objetivo?", "ferramentas": ["avaliar_empresa"], "contem": ["Hebe"]}
+{"id": 7, "tarefa": "Quantas lojas Biedronka foram remodeladas em 2025 e qual era o objetivo?", "ferramentas": ["ler_folha"], "contem": ["200", "250"]}
+{"id": 8, "tarefa": "O que é um indicador-chave de desempenho?", "ferramentas": ["pesquisar_kpi"], "contem": ["indicador"]}
+{"id": 9, "tarefa": "Como pode a EDP reduzir as emissões específicas de CO2? Indica as fontes.", "ferramentas": ["pesquisar_kpi"], "contem": ["emiss"]}
+{"id": 10, "tarefa": "Que perspetivas são prioritárias no perfil da Jerónimo Martins?", "ferramentas": ["ler_folha"], "contem": ["Expans"]}

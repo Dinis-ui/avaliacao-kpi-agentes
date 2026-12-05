@@ -1,0 +1,214 @@
+"""Testes das ferramentas, do agente único, do servidor MCP e da equipa (S06 e S08), sem servidor nem rede:
+o Ollama e o RAG são substituídos por versões falsas que devolvem respostas por ordem (FILA)."""
+import json
+import subprocess
+import sys
+
+import pytest
+
+from src import agente, equipa_kpi, ferramentas_kpi as fk
+from src.agente_kpi import FERRAMENTAS, SISTEMA
+
+EDP, JM = "edp_kpis_2025.xlsx", "jeronimo_martins_kpis_2025.csv"
+EXCERTOS = [{"titulo": "Indicador-chave de desempenho", "url": "https://pt.wikipedia.org/wiki/KPI",
+             "texto": "título\nUm KPI mede o progresso face a uma meta.", "score": 0.81},
+            {"titulo": "Emissões", "url": "https://exemplo.org/emissoes",
+             "texto": "título\nAs empresas reduzem emissões com energia renovável.", "score": 0.77}]
+
+
+@pytest.fixture(autouse=True)
+def rag_falso(monkeypatch):
+    monkeypatch.setattr(fk, "procurar", lambda consulta, k: EXCERTOS[:k])
+
+
+# ------------------------------------------------------------------ ferramentas (S06)
+
+def test_listar_e_ler_as_duas_folhas_com_colunas_diferentes():
+    assert fk.listar_folhas()["folhas"] == [EDP, JM]
+    edp, jm = fk.ler_folha(EDP), fk.ler_folha(JM)
+    assert edp["colunas"]["atual"] == "Valor 2025" and edp["colunas"]["meta"] == "Meta 2028"
+    assert jm["colunas"]["atual"] == "Resultado 2025" and jm["colunas"]["meta"] == "Objetivo"
+    assert len(edp["kpis"]) == 8 and len(jm["kpis"]) == 12
+    assert all("sentido" in k["deduzido"] for k in jm["kpis"])          # a JM não tem coluna «Sentido»
+    assert {k["nome"]: k["sentido"] for k in edp["kpis"]}["Dívida líquida"] == "menor"
+    assert jm["prioridades_do_perfil"] == ["Clientes", "Expansão"]
+
+
+def test_avaliar_empresa_notas_em_python():
+    edp, jm = fk.avaliar_empresa(EDP), fk.avaliar_empresa(JM)
+    assert edp["nota_final"] == 88.9 and jm["nota_final"] == 93.6
+    assert edp["melhorar_primeiro"][0].startswith("Emissões")
+    assert jm["melhorar_primeiro"][0] == "Novas lojas Hebe na Polónia"
+    lfl = {k["nome"]: k for k in jm["kpis"]}["Vendas comparáveis (LFL) Biedronka (%)"]
+    assert lfl["nota"] == 100.0                                           # 1,9 contra -0,3: cumpre
+
+
+@pytest.mark.parametrize("ficheiro", ["../config.yaml", "/etc/passwd", "nao_existe.csv",
+                                      "jeronimo_martins_kpis_2025.perfil.csv"])
+def test_so_folhas_da_pasta(ficheiro):
+    assert "erro" in agente.chamar(fk.ler_folha, ficheiro=ficheiro)
+
+
+def test_pesquisar_kpi_valida_e_devolve_fontes():
+    assert "erro" in agente.chamar(fk.pesquisar_kpi, consulta="")
+    assert "erro" in agente.chamar(fk.pesquisar_kpi, consulta="kpi", k=9)
+    r = fk.pesquisar_kpi("o que é um kpi", k=2)
+    assert [x["n"] for x in r["excertos"]] == [1, 2] and r["excertos"][0]["texto"].startswith("Um KPI")
+
+
+# ------------------------------------------------------------------ agente único (S08)
+
+def test_esquema_so_obriga_quem_nao_tem_omissao():
+    e = agente.esquema(fk.pesquisar_kpi)["function"]
+    assert e["parameters"]["required"] == ["consulta"]
+    assert "por omissão: 4" in e["parameters"]["properties"]["k"]["description"]
+    assert e["parameters"]["properties"]["k"]["type"] == "integer"
+
+
+def test_executar_lista_branca_e_erros_como_texto():
+    funcoes = {f.__name__: f for f in FERRAMENTAS}
+    _, _, r = agente.executar({"function": {"name": "apagar_tudo", "arguments": {}}}, funcoes)
+    assert "Ferramenta desconhecida" in r["erro"] and "avaliar_empresa" in r["erro"]
+    _, _, r = agente.executar({"function": {"name": "ler_folha", "arguments": "{nao e json"}}, funcoes)
+    assert "Argumentos inválidos" in r["erro"]
+
+
+class OllamaFalso:
+    """ollama.chat falso: devolve as mensagens da FILA por ordem e guarda os pedidos."""
+    def __init__(self, fila):
+        self.fila, self.pedidos = list(fila), []
+
+    def __call__(self, **kw):
+        self.pedidos.append(kw)
+        return {"message": self.fila.pop(0), "prompt_eval_count": 10, "eval_count": 5}
+
+
+def pedido(nome, **argumentos):
+    return {"role": "assistant", "content": "", "tool_calls": [{"function": {"name": nome, "arguments": argumentos}}]}
+
+
+def test_correr_agente_corrige_depois_do_erro(monkeypatch):
+    import ollama
+    falso = OllamaFalso([pedido("avaliar_empresa", ficheiro="edp.xlsx"),          # nome errado
+                         pedido("avaliar_empresa", ficheiro=EDP),
+                         {"role": "assistant", "content": "A EDP tem nota final 88,9."}])
+    monkeypatch.setattr(ollama, "chat", falso)
+    r = agente.correr_agente("Qual é a nota final da EDP?", FERRAMENTAS, SISTEMA)
+    assert r["parou"] == "resposta" and r["n_passos"] == 3 and r["n_erros"] == 1
+    assert "não existe" in r["trajetoria"][0]["observacao"]
+    assert falso.pedidos[0]["tools"][0]["function"]["name"] == "listar_folhas"
+
+
+def test_correr_agente_para_ao_fim_do_limite(monkeypatch):
+    import ollama
+    monkeypatch.setattr(ollama, "chat", OllamaFalso([pedido("listar_folhas")] * 3))
+    r = agente.correr_agente("?", FERRAMENTAS, max_passos=3)
+    assert r["parou"] == "limite" and "3 passos" in r["resposta"]
+
+
+# ------------------------------------------------------------------ servidor MCP (S08)
+
+def test_servidor_mcp_lista_e_chama_ferramentas():
+    raiz = fk.PASTA.parent.parent
+    lista = subprocess.run([sys.executable, "cliente_mcp.py", "kpi"], cwd=raiz, capture_output=True,
+                           text=True, timeout=60)
+    assert lista.returncode == 0, lista.stderr
+    for nome in ("listar_folhas", "ler_folha", "avaliar_empresa", "pesquisar_kpi", "kpi://folhas"):
+        assert nome in lista.stdout
+    erro = subprocess.run([sys.executable, "cliente_mcp.py", "kpi", "ler_folha", "ficheiro=X.csv"],
+                          cwd=raiz, capture_output=True, text=True, timeout=60)
+    assert erro.stdout.startswith("ERRO:") and "não existe" in erro.stdout
+
+
+# ------------------------------------------------------------------ equipa LangGraph (S08)
+
+class ModeloFalso:
+    """pedir_estruturado falso: para cada tipo de resposta (Plano, Rascunho, Veredicto), uma fila."""
+    def __init__(self, **filas):
+        self.filas, self.pedidos = {k: list(v) for k, v in filas.items()}, []
+
+    def __call__(self, sistema, texto, Modelo, validar=None, tentativas=3):
+        self.pedidos.append((Modelo.__name__, sistema, texto))
+        objeto = Modelo(**self.filas[Modelo.__name__].pop(0))
+        erro = validar(objeto) if validar else ""
+        assert not erro, erro
+        return objeto
+
+
+def plano(ficheiro=EDP, avaliacao=True, recomendacoes=True):
+    return {"ficheiro": ficheiro, "precisa_avaliacao": avaliacao, "precisa_recomendacoes": recomendacoes, "tema": ""}
+
+
+def rascunho(acao="Aumentar a energia renovável.", kpi="Emissões específicas de CO2 (âmbito 1+2)"):
+    return {"resposta": "A EDP está perto das metas financeiras.",
+            "recomendacoes": [{"kpi": kpi, "acao": acao, "fontes": [1]}]}
+
+
+def test_equipa_caminho_e_resposta_com_numeros_da_avaliacao(monkeypatch):
+    falso = ModeloFalso(Plano=[plano()], Rascunho=[rascunho()],
+                        Veredicto=[{"adequada": True, "motivo": "responde"}])
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    e = equipa_kpi.construir().invoke(equipa_kpi.entrada("Nota da EDP e o que melhorar?"),
+                                      config={"configurable": {"thread_id": "t1"}})
+    assert e["nos"] == ["orquestrador", "leitor_folha", "orquestrador", "avaliador", "orquestrador",
+                        "consultor", "verificador"]
+    assert "nota final 88,9/100" in e["resposta"] and "[1]" in e["resposta"]
+    assert "Fontes:" in e["resposta"] and e["problemas"] == []
+    assert [p[0] for p in falso.pedidos] == ["Plano", "Rascunho", "Veredicto"]   # 3 pedidos ao modelo
+
+
+def test_verificador_apanha_numero_inventado_e_volta_ao_consultor(monkeypatch):
+    falso = ModeloFalso(Plano=[plano()],
+                        Rascunho=[rascunho("Reduzir as emissões para 12,5 g/kWh já em 2026."), rascunho()],
+                        Veredicto=[{"adequada": True, "motivo": "ok"}, {"adequada": True, "motivo": "ok"}])
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    e = equipa_kpi.construir().invoke(equipa_kpi.entrada("O que deve a EDP melhorar?"),
+                                      config={"configurable": {"thread_id": "t2"}})
+    assert e["nos"][-4:] == ["consultor", "verificador", "consultor", "verificador"]
+    segundo_rascunho = [p for p in falso.pedidos if p[0] == "Rascunho"][1][2]
+    assert "12,5" in segundo_rascunho and "2026" in segundo_rascunho     # o erro voltou ao consultor
+    assert e["problemas"] == [] and "Aviso" not in e["resposta"]
+
+
+def test_depois_de_uma_revisao_sai_com_aviso(monkeypatch):
+    mau = {"adequada": False, "motivo": "não responde à pergunta"}
+    falso = ModeloFalso(Plano=[plano()], Rascunho=[rascunho(), rascunho()], Veredicto=[mau, mau])
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    e = equipa_kpi.construir().invoke(equipa_kpi.entrada("?"), config={"configurable": {"thread_id": "t3"}})
+    assert e["nos"].count("consultor") == 2 and "Aviso do verificador" in e["resposta"]
+
+
+def test_memoria_da_conversa_guarda_a_empresa(monkeypatch):
+    falso = ModeloFalso(Plano=[plano(JM, True, False), plano(JM, True, False)],
+                        Rascunho=[{"resposta": "Nota 93,6."}, {"resposta": "Nota 93,6."}],
+                        Veredicto=[{"adequada": True, "motivo": "ok"}] * 2)
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    g, cfg = equipa_kpi.construir(), {"configurable": {"thread_id": "ana"}}
+    g.invoke(equipa_kpi.entrada("Qual é a nota da Jerónimo Martins?"), config=cfg)
+    g.invoke(equipa_kpi.entrada("E quantos KPIs cumpriu?"), config=cfg)
+    segundo_plano = [p for p in falso.pedidos if p[0] == "Plano"][1][1]
+    assert JM in segundo_plano.split("usa a da conversa:")[1]            # a empresa ficou na memória
+
+
+def test_pergunta_geral_so_usa_o_rag(monkeypatch):
+    falso = ModeloFalso(Plano=[{"ficheiro": "", "precisa_avaliacao": False, "precisa_recomendacoes": False,
+                                "tema": "o que é um KPI"}],
+                        Rascunho=[{"resposta": "Um KPI mede o progresso face a uma meta [1]."}],
+                        Veredicto=[{"adequada": True, "motivo": "ok"}])
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    e = equipa_kpi.construir().invoke(equipa_kpi.entrada("O que é um KPI?"),
+                                      config={"configurable": {"thread_id": "t4"}})
+    assert e["nos"] == ["orquestrador", "consultor", "verificador"]
+    assert "[1] Indicador-chave de desempenho" in e["resposta"]
+
+
+def test_numeros_sem_fonte():
+    assert equipa_kpi.numeros_sem_fonte("de 51 para 15 g/kWh, 3 ações [2]", '{"atual": 51.0, "meta": 15}') == []
+    assert equipa_kpi.numeros_sem_fonte("chegar a 40% em 2030", '{"atual": 51.0}') == [40.0, 2030.0]
+
+
+def test_tarefas_tem_10_e_formato_certo():
+    linhas = (fk.PASTA.parent.parent / "eval" / "tarefas_kpi.jsonl").read_text(encoding="utf-8").splitlines()
+    tarefas = [json.loads(l) for l in linhas]
+    nomes = {f.__name__ for f in FERRAMENTAS}
+    assert len(tarefas) == 10 and all(set(t["ferramentas"]) <= nomes and t["contem"] for t in tarefas)

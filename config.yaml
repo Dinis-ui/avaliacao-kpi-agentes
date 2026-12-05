@@ -88,13 +88,6 @@ web:
   colecao_prefixo: web
 
 kpi:
-  # Agente de avaliação de KPIs (src/kpi). Base de conhecimento = coleção web_<variante>
-  # (documentos sobre indicadores-chave de desempenho recolhidos pelo scraper, src/web_docs.py).
-  variante: bge_m3             # embeddings usados para procurar as fontes
-  n_recomendacoes: 3           # KPIs prioritários que recebem recomendações
-  k_fontes: 4                  # chunks recuperados por KPI
-  max_tentativas: 3            # 1 resposta + 2 correções (ciclo de correção)
-  fator_prioridade: 1.5        # peso extra, na ordem, das perspetivas prioritárias do perfil
-  min_score: 0.0               # cosseno mínimo de uma fonte (0 = sem corte; afinar no servidor)
-  max_chars_fonte: 700         # caracteres de cada fonte no prompt (num_ctx 8192)
-  max_inteiro_livre: 12        # inteiros pequenos («3 ações», «6 meses») não contam como números inventados
+  # Equipa de agentes de avaliação de KPIs (src/equipa_kpi.py). Base de conhecimento = coleção
+  # web_<variante> (documentos sobre indicadores-chave de desempenho recolhidos pelo scraper).
+  variante: bge_m3             # embeddings usados por pesquisar_kpi
