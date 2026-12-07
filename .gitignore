@@ -11,3 +11,5 @@ data/processed/*
 nohup.out
 .DS_Store
 logs/
+data/raw/web/*
+!data/raw/web/.gitkeep
