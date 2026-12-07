@@ -215,6 +215,25 @@ def test_empresa_na_pergunta_corrige_o_plano(monkeypatch):
     assert "avaliador" in e["nos"] and "nota final 88,9/100" in e["resposta"]
 
 
+def test_consultor_nao_pode_deixar_recomendacoes_vazias(monkeypatch):
+    vistos = []
+
+    def falso(sistema, texto, Modelo, validar=None, tentativas=3):
+        if Modelo.__name__ == "Plano":
+            return Modelo(**plano())
+        if Modelo.__name__ == "Veredicto":
+            vistos.append(texto)
+            return Modelo(adequada=True, motivo="ok")
+        vazio, bom = Modelo(resposta="Nota 88,9."), Modelo(**rascunho())
+        assert "vazia" in validar(vazio) and validar(bom) == ""
+        return bom
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    e = equipa_kpi.construir().invoke(equipa_kpi.entrada("Nota da EDP e o que melhorar?"),
+                                      config={"configurable": {"thread_id": "t6"}})
+    assert "O que melhorar primeiro" in e["resposta"]
+    assert "<dados>" in vistos[0] and "88.9" in vistos[0]       # o verificador vê os dados da empresa
+
+
 def test_numeros_sem_fonte():
     assert equipa_kpi.numeros_sem_fonte("de 51 para 15 g/kWh, 3 ações [2]", '{"atual": 51.0, "meta": 15}') == []
     assert equipa_kpi.numeros_sem_fonte("chegar a 40% em 2030", '{"atual": 51.0}') == [40.0, 2030.0]
