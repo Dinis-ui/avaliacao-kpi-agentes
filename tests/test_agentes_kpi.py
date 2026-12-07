@@ -202,6 +202,19 @@ def test_pergunta_geral_so_usa_o_rag(monkeypatch):
     assert "[1] Indicador-chave de desempenho" in e["resposta"]
 
 
+def test_empresa_na_pergunta_corrige_o_plano(monkeypatch):
+    folhas = fk.listar_folhas()["folhas"]
+    assert equipa_kpi.empresa_na_pergunta("Qual é a nota final da EDP?", folhas) == EDP
+    assert equipa_kpi.empresa_na_pergunta("E a Jerónimo Martins?", folhas) == JM
+    assert equipa_kpi.empresa_na_pergunta("O que é um KPI?", folhas) == ""
+    falso = ModeloFalso(Plano=[plano(ficheiro="")], Rascunho=[rascunho()],       # o modelo esqueceu a empresa
+                        Veredicto=[{"adequada": True, "motivo": "ok"}])
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    e = equipa_kpi.construir().invoke(equipa_kpi.entrada("Qual é a nota final da EDP e o que deve melhorar?"),
+                                      config={"configurable": {"thread_id": "t5"}})
+    assert "avaliador" in e["nos"] and "nota final 88,9/100" in e["resposta"]
+
+
 def test_numeros_sem_fonte():
     assert equipa_kpi.numeros_sem_fonte("de 51 para 15 g/kWh, 3 ações [2]", '{"atual": 51.0, "meta": 15}') == []
     assert equipa_kpi.numeros_sem_fonte("chegar a 40% em 2030", '{"atual": 51.0}') == [40.0, 2030.0]
