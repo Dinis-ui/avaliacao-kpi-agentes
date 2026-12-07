@@ -230,7 +230,8 @@ def montar_resposta(e: EstadoKPI, r: Rascunho, excertos: list[dict]) -> str:
     linhas.append(r.resposta)
     if r.recomendacoes:
         linhas.append("O que melhorar primeiro (de acordo com o perfil):")
-        linhas += [f"- {rec.kpi}: {rec.acao} " + "".join(f"[{n}]" for n in rec.fontes) for rec in r.recomendacoes]
+        linhas += [f"- {rec.kpi}: {rec.acao} " + "".join(f"[{n}]" for n in rec.fontes if f"[{n}]" not in rec.acao)
+                   for rec in r.recomendacoes]                  # sem repetir as [n] que o modelo já escreveu
     citadas = sorted({n for rec in r.recomendacoes for n in rec.fontes} |
                      {int(n) for n in re.findall(r"\[(\d+)\]", r.resposta)})
     fontes = [x for x in excertos if x["n"] in citadas]

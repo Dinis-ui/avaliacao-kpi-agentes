@@ -234,6 +234,14 @@ def test_consultor_nao_pode_deixar_recomendacoes_vazias(monkeypatch):
     assert "<dados>" in vistos[0] and "88.9" in vistos[0]       # o verificador vê os dados da empresa
 
 
+def test_citacao_nao_aparece_repetida():
+    e = {"plano": {"precisa_avaliacao": False}, "avaliacao": {}}
+    r = equipa_kpi.Rascunho(resposta="ok", recomendacoes=[
+        equipa_kpi.Recomendacao(kpi="EBITDA recorrente", acao="Reduzir custos [1].", fontes=[1, 2])])
+    texto = equipa_kpi.montar_resposta(e, r, [])
+    assert "Reduzir custos [1]. [2]" in texto and "[1]. [1]" not in texto
+
+
 def test_numeros_sem_fonte():
     assert equipa_kpi.numeros_sem_fonte("de 51 para 15 g/kWh, 3 ações [2]", '{"atual": 51.0, "meta": 15}') == []
     assert equipa_kpi.numeros_sem_fonte("chegar a 40% em 2030", '{"atual": 51.0}') == [40.0, 2030.0]
