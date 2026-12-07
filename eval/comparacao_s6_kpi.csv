@@ -1,0 +1,21 @@
+id,sistema,sucesso,pedidos,acoes,segundos,tokens,caminho
+1,Agente único (S5),True,2,1,0.95,1720,listar_folhas
+1,Equipa (S6),False,3,3,5.46,3067,orquestrador > consultor > verificador
+2,Agente único (S5),False,2,1,1.02,1731,listar_folhas
+2,Equipa (S6),True,3,5,3.49,2465,orquestrador > leitor_folha > orquestrador > consultor > verificador
+3,Agente único (S5),True,4,3,3.93,6323,listar_folhas > ler_folha > avaliar_empresa
+3,Equipa (S6),True,3,7,2.66,3122,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+4,Agente único (S5),True,4,3,2.62,7442,listar_folhas > ler_folha > avaliar_empresa
+4,Equipa (S6),True,3,7,3.02,3885,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+5,Agente único (S5),True,4,3,3.69,6406,listar_folhas > ler_folha > avaliar_empresa
+5,Equipa (S6),True,5,9,16.25,11720,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador
+6,Agente único (S5),True,4,3,2.8,7476,listar_folhas > ler_folha > avaliar_empresa
+6,Equipa (S6),True,4,7,5.81,6022,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+7,Agente único (S5),False,1,0,1.62,925,
+7,Equipa (S6),False,5,5,6.71,5387,orquestrador > consultor > verificador > consultor > verificador
+8,Agente único (S5),True,1,0,1.39,901,
+8,Equipa (S6),True,3,3,4.83,2973,orquestrador > consultor > verificador
+9,Agente único (S5),True,2,1,3.98,3014,pesquisar_kpi
+9,Equipa (S6),True,6,9,19.44,14824,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador
+10,Agente único (S5),True,3,2,4.89,4106,listar_folhas > ler_folha
+10,Equipa (S6),True,5,9,18.41,13515,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador
