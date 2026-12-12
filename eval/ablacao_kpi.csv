@@ -1,31 +1,165 @@
-versao,id,sucesso,problemas,com_fontes,aviso,pedidos,nos,segundos,tokens,caminho
-Equipa completa,1,False,,False,False,3,3,9.37,3030,orquestrador > consultor > verificador
-Equipa completa,2,True,,False,False,3,5,3.55,2465,orquestrador > leitor_folha > orquestrador > consultor > verificador
-Equipa completa,3,True,,False,False,3,7,2.67,3129,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
-Equipa completa,4,True,,False,False,3,7,2.9,3878,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
-Equipa completa,5,True,,True,True,5,9,18.36,11932,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador
-Equipa completa,6,True,,False,False,4,7,7.3,6190,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
-Equipa completa,7,False,números que não estão nos dados nem nos excertos: ['2025'],False,True,5,5,5.79,5209,orquestrador > consultor > verificador > consultor > verificador
-Equipa completa,8,True,,False,False,3,3,4.75,2973,orquestrador > consultor > verificador
-Equipa completa,9,True,,True,True,5,9,17.92,12050,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador
-Equipa completa,10,True,,True,True,5,9,16.7,13356,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador
-Sem verificador,1,False,,True,False,2,2,6.09,1906,orquestrador > consultor
-Sem verificador,2,True,,False,False,2,4,2.1,1380,orquestrador > leitor_folha > orquestrador > consultor
-Sem verificador,3,True,,False,False,2,6,0.93,1570,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
-Sem verificador,4,True,,False,False,2,6,0.95,2017,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
-Sem verificador,5,True,,True,False,2,6,5.54,3127,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
-Sem verificador,6,True,,False,False,3,6,4.73,4173,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
-Sem verificador,7,False,números que não estão nos dados nem nos excertos: ['2025'],False,False,2,2,1.66,1556,orquestrador > consultor
-Sem verificador,8,True,,False,False,2,2,2.32,1658,orquestrador > consultor
-Sem verificador,9,True,,True,False,2,6,5.51,3143,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
-Sem verificador,10,True,,True,False,2,6,5.55,3510,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
-Sem RAG,1,False,,False,False,3,3,2.05,892,orquestrador > consultor > verificador
-Sem RAG,2,True,,False,False,3,5,2.91,2465,orquestrador > leitor_folha > orquestrador > consultor > verificador
-Sem RAG,3,True,,False,False,3,7,2.17,3122,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
-Sem RAG,4,True,,False,False,3,7,1.94,3877,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
-Sem RAG,5,True,,False,False,4,7,9.75,5255,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
-Sem RAG,6,True,,False,False,4,7,6.79,6190,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
-Sem RAG,7,False,números que não estão nos dados nem nos excertos: ['2025'],False,True,5,5,3.82,1641,orquestrador > consultor > verificador > consultor > verificador
-Sem RAG,8,True,,False,False,3,3,2.22,947,orquestrador > consultor > verificador
-Sem RAG,9,True,,False,False,4,7,10.24,5352,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
-Sem RAG,10,False,,False,False,4,7,10.4,6613,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+versao,id,sucesso,problemas,com_fontes,aviso,motivo_aviso,pedidos,nos,segundos,tokens,caminho,resposta
+Equipa completa,1,True,,False,False,,3,3,4.98,3130,orquestrador > consultor > verificador,Pode avaliar as folhas 'edp_kpis_2025.xlsx' e 'jeronimo_martins_kpis_2025.csv'.
+Equipa completa,2,True,,False,False,,3,5,3.22,2497,orquestrador > leitor_folha > orquestrador > consultor > verificador,"A folha da EDP inclui os seguintes KPIs: EBITDA recorrente, Resultado líquido recorrente, Dívida líquida, FFO / dívida líquida, Dívida líquida / EBITDA, Peso das renováveis na produção, Emissões específicas de CO2 (âmbito 1+2) e Dividendo por ação."
+Equipa completa,3,True,,False,False,,3,7,2.59,3158,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador,"EDP – Energias de Portugal, S.A.: nota final 88,9/100 (1 de 8 KPIs na meta).
+- EBITDA recorrente: 5 para uma meta de 5,2 mil M€ (nota 96,2)
+- Resultado líquido recorrente: 1,28 para uma meta de 1,3 mil M€ (nota 98,5)
+- Dívida líquida: 15,4 para uma meta de 15 mil M€ (nota 97,4)
+- FFO / dívida líquida: 21 para uma meta de 22 % (nota 95,5)
+- Dívida líquida / EBITDA: 3,3 para uma meta de 3,2 x (nota 97)
+- Emissões específicas de CO2 (âmbito 1+2): 51 para uma meta de 15 g/kWh (nota 29,4)
+- Dividendo por ação: 0,205 para uma meta de 0,21 € (nota 97,6)
+A nota final da EDP é 88.9."
+Equipa completa,4,True,,False,False,,3,7,2.55,3916,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador,"Jerónimo Martins, SGPS, S.A.: nota final 93,6/100 (9 de 12 KPIs na meta).
+- Remodelações Biedronka (lojas): 200 para uma meta de 250 (nota 80)
+- Novas lojas Hebe na Polónia: 16 para uma meta de 30 (nota 53,3)
+- Novas lojas Pingo Doce: 9 para uma meta de 10 (nota 90)
+A nota final da Jerónimo Martins é 93,6."
+Equipa completa,5,True,,True,True,"resposta não adequada: A resposta menciona 'Emissões específicas de CO2 (âmbito 1+2)' como o KPI a melhorar primeiro, o que está correto com base na prioridade (0.1324) indicada nos dados. No entanto, a resposta inclui recomendações que não estão apoiadas nos excertos do RAG, como a referência a 'eficiência energética', 'tecnologias limpas', e 'Objetivo de Desenvolvimento Sustentável 12', que não são mencionados ou apoiados nos excertos fornecidos. Além disso, as fontes [1] e [2] referidas na resposta não estão presentes nos excertos fornecidos, o que torna a resposta inadequada.",5,9,16.31,11773,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador,"O KPI da EDP que deve ser melhorado primeiro é 'Emissões específicas de CO2 (âmbito 1+2)' devido à sua maior prioridade (0.1324).
+O que melhorar primeiro (de acordo com o perfil):
+- Emissões específicas de CO2 (âmbito 1+2): Implementar estratégias para reduzir as emissões de CO2, como aumentar a eficiência energética e investir em tecnologias limpas. [1][2]
+- FFO / dívida líquida: Melhorar a eficiência operacional para aumentar o FFO e reduzir a dívida líquida. [1][2]
+- EBITDA recorrente: Optimizar os custos e aumentar a receita para melhorar o EBITDA recorrente. [1][2]
+Fontes:
+[1] Eficácia geral do equipamento – Wikipédia, a enciclopédia livre (https://pt.wikipedia.org/wiki/Efic%C3%A1cia_geral_do_equipamento)
+[2] Objetivo de Desenvolvimento Sustentável 12 – Wikipédia, a enciclopédia livre (https://pt.wikipedia.org/wiki/Objetivo_de_Desenvolvimento_Sustent%C3%A1vel_12)
+
+Aviso do verificador: resposta não adequada: A resposta menciona 'Emissões específicas de CO2 (âmbito 1+2)' como o KPI a melhorar primeiro, o que está correto com base na prioridade (0.1324) indicada nos dados. No entanto, a resposta inclui recomendações que não estão apoiadas nos excertos do RAG, como a referência a 'eficiência energética', 'tecnologias limpas', e 'Objetivo de Desenvolvimento Sustentável 12', que não são mencionados ou apoiados nos excertos fornecidos. Além disso, as fontes [1] e [2] referidas na resposta não estão presentes nos excertos fornecidos, o que torna a resposta inadequada."
+Equipa completa,6,True,,False,False,,4,7,7.19,6228,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador,"Jerónimo Martins, SGPS, S.A.: nota final 93,6/100 (9 de 12 KPIs na meta).
+- Remodelações Biedronka (lojas): 200 para uma meta de 250 (nota 80)
+- Novas lojas Hebe na Polónia: 16 para uma meta de 30 (nota 53,3)
+- Novas lojas Pingo Doce: 9 para uma meta de 10 (nota 90)
+Na Jerónimo Martins, o KPI que ficou mais longe do objetivo foi 'Remodelações Biedronka (lojas)', com 50 lojas a faltar em relação à meta.
+O que melhorar primeiro (de acordo com o perfil):
+- Remodelações Biedronka (lojas): Aumentar o número de remodelações Biedronka para atingir a meta de 250 lojas, focando em otimizar o uso do investimento em expansão. "
+Equipa completa,7,True,,False,False,,7,9,12.65,12328,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador,"Jerónimo Martins, SGPS, S.A.: nota final 93,6/100 (9 de 12 KPIs na meta).
+- Remodelações Biedronka (lojas): 200 para uma meta de 250 (nota 80)
+- Novas lojas Hebe na Polónia: 16 para uma meta de 30 (nota 53,3)
+- Novas lojas Pingo Doce: 9 para uma meta de 10 (nota 90)
+Foram remodeladas 200 lojas Biedronka em 2025. O objetivo era aumentar o número de remodelações para atingir a meta de 250 lojas.
+O que melhorar primeiro (de acordo com o perfil):
+- Remodelações Biedronka (lojas): Aumentar o número de remodelações de lojas Biedronka para atingir a meta de 250 lojas, concentrando esforços na otimização da gestão de projetos e na alocação de recursos financeiros conforme priorizado. "
+Equipa completa,8,True,,False,False,,5,5,9.76,6153,orquestrador > consultor > verificador > consultor > verificador,"Um indicador-chave de desempenho (KPI) é uma métrica usada para avaliar o sucesso de uma organização, atividade, projeto ou processo na conquista de objetivos definidos. Ele fornece um foco para a melhoria estratégica e operacional, apoia a tomada de decisões baseada em evidências e ajuda a identificar e monitorar fatores críticos para o desempenho."
+Equipa completa,9,True,,True,True,"resposta não adequada: A resposta menciona estratégias como eficiência energética e gestão sustentável dos recursos naturais, mas não está apoiada nos excertos fornecidos. Além disso, a resposta não identifica fontes específicas da EDP ou dados da empresa que sustentem as recomendações, como o KPI de 'Emissões específicas de CO2 (âmbito 1+2)' e a meta de redução para 15 g/kWh.",6,9,16.03,14622,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador,"A EDP pode reduzir as emissões específicas de CO2 (âmbito 1+2) ao aumentar a eficiência energética e a gestão sustentável dos recursos naturais, conforme mencionado nos excertos [1] e [2].
+O que melhorar primeiro (de acordo com o perfil):
+- Emissões específicas de CO2 (âmbito 1+2): Implementar estratégias de eficiência energética e redução de emissões, como a melhoria da eficácia geral do equipamento e a gestão sustentável dos recursos naturais, conforme mencionado nos excertos [1] e [2]. 
+Fontes:
+[1] Eficácia geral do equipamento – Wikipédia, a enciclopédia livre (https://pt.wikipedia.org/wiki/Efic%C3%A1cia_geral_do_equipamento)
+[2] Objetivo de Desenvolvimento Sustentável 12 – Wikipédia, a enciclopédia livre (https://pt.wikipedia.org/wiki/Objetivo_de_Desenvolvimento_Sustent%C3%A1vel_12)
+
+Aviso do verificador: resposta não adequada: A resposta menciona estratégias como eficiência energética e gestão sustentável dos recursos naturais, mas não está apoiada nos excertos fornecidos. Além disso, a resposta não identifica fontes específicas da EDP ou dados da empresa que sustentem as recomendações, como o KPI de 'Emissões específicas de CO2 (âmbito 1+2)' e a meta de redução para 15 g/kWh."
+Equipa completa,10,True,,True,True,"resposta não adequada: A resposta menciona perspetivas prioritárias como expansão e remodelação de lojas, e melhoria da eficiência operacional, o que está alinhado com os dados da empresa. No entanto, a resposta inclui afirmações como 'a prioridade de alocação de capital está voltada para investimento nesses aspetos', que não estão apoiadas pelos excertos do RAG. Além disso, a resposta menciona fontes que não estão presentes nos dados da empresa, e os excertos fornecidos não apoiam as recomendações feitas na resposta.",5,9,17.71,13494,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador,"As perspetivas prioritárias no perfil da Jerónimo Martins são a expansão e remodelação de lojas, especialmente no segmento Biedronka e Hebe, e a melhoria da eficiência operacional. A prioridade de alocação de capital está voltada para investimento nesses aspetos, o que reflete a importância de aumentar a presença no mercado e melhorar a experiência do cliente.
+O que melhorar primeiro (de acordo com o perfil):
+- Remodelações Biedronka (lojas): Aumentar o número de remodelações para atingir a meta de 250 lojas, o que pode melhorar a experiência do cliente e a eficiência operacional [n1]. [1]
+- Novas lojas Hebe na Polónia: Acelerar a abertura de novas lojas para atingir a meta de 30 lojas, contribuindo para a expansão no mercado polaco [n1]. [1]
+- Novas lojas Pingo Doce: Incrementar o número de novas lojas para atingir a meta de 10 lojas, reforçando a presença na Portugal [n1]. [1]
+Fontes:
+[1] Dragana Velimirovic_Polazni.qxd.qxd (https://scindeks-clanci.ceon.rs/data/pdf/1452-4864/2011/1452-48641101063V.pdf)
+
+Aviso do verificador: resposta não adequada: A resposta menciona perspetivas prioritárias como expansão e remodelação de lojas, e melhoria da eficiência operacional, o que está alinhado com os dados da empresa. No entanto, a resposta inclui afirmações como 'a prioridade de alocação de capital está voltada para investimento nesses aspetos', que não estão apoiadas pelos excertos do RAG. Além disso, a resposta menciona fontes que não estão presentes nos dados da empresa, e os excertos fornecidos não apoiam as recomendações feitas na resposta."
+Sem verificador,1,True,,False,False,,2,2,1.58,1763,orquestrador > consultor,Pode avaliar as folhas 'edp_kpis_2025.xlsx' e 'jeronimo_martins_kpis_2025.csv'.
+Sem verificador,2,True,,False,False,,2,4,2.13,1412,orquestrador > leitor_folha > orquestrador > consultor,"A folha da EDP inclui os seguintes KPIs: EBITDA recorrente, Resultado líquido recorrente, Dívida líquida, FFO / dívida líquida, Dívida líquida / EBITDA, Peso das renováveis na produção, Emissões específicas de CO2 (âmbito 1+2) e Dividendo por ação."
+Sem verificador,3,True,,False,False,,2,6,1.01,1606,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor,"EDP – Energias de Portugal, S.A.: nota final 88,9/100 (1 de 8 KPIs na meta).
+- EBITDA recorrente: 5 para uma meta de 5,2 mil M€ (nota 96,2)
+- Resultado líquido recorrente: 1,28 para uma meta de 1,3 mil M€ (nota 98,5)
+- Dívida líquida: 15,4 para uma meta de 15 mil M€ (nota 97,4)
+- FFO / dívida líquida: 21 para uma meta de 22 % (nota 95,5)
+- Dívida líquida / EBITDA: 3,3 para uma meta de 3,2 x (nota 97)
+- Emissões específicas de CO2 (âmbito 1+2): 51 para uma meta de 15 g/kWh (nota 29,4)
+- Dividendo por ação: 0,205 para uma meta de 0,21 € (nota 97,6)
+A nota final da EDP é 88.9."
+Sem verificador,4,True,,False,False,,2,6,1.08,2056,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor,"Jerónimo Martins, SGPS, S.A.: nota final 93,6/100 (9 de 12 KPIs na meta).
+- Remodelações Biedronka (lojas): 200 para uma meta de 250 (nota 80)
+- Novas lojas Hebe na Polónia: 16 para uma meta de 30 (nota 53,3)
+- Novas lojas Pingo Doce: 9 para uma meta de 10 (nota 90)
+A nota final da Jerónimo Martins é 93,6."
+Sem verificador,5,True,,True,False,,2,6,5.52,3154,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor,"O KPI da EDP que deve ser melhorado primeiro é 'Emissões específicas de CO2 (âmbito 1+2)', devido à sua prioridade mais elevada e à necessidade de alinhamento com os objetivos de sustentabilidade e eficiência dos recursos naturais.
+O que melhorar primeiro (de acordo com o perfil):
+- Emissões específicas de CO2 (âmbito 1+2): Implementar estratégias de redução das emissões, como aumento da produção de energia renovável e eficiência energética, alinhando-se com o objetivo de desenvolvimento sustentável 12.2. [2]
+- FFO / dívida líquida: Melhorar a eficiência operacional e financeira para aumentar o FFO, o que pode ser feito através da otimização dos processos e redução de custos. [1]
+- EBITDA recorrente: Aumentar a receita e reduzir custos operacionais para melhorar o EBITDA, contribuindo para a solidez financeira da empresa. [1]
+Fontes:
+[1] Eficácia geral do equipamento – Wikipédia, a enciclopédia livre (https://pt.wikipedia.org/wiki/Efic%C3%A1cia_geral_do_equipamento)
+[2] Objetivo de Desenvolvimento Sustentável 12 – Wikipédia, a enciclopédia livre (https://pt.wikipedia.org/wiki/Objetivo_de_Desenvolvimento_Sustent%C3%A1vel_12)"
+Sem verificador,6,True,,False,False,,3,6,4.7,4230,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor,"Jerónimo Martins, SGPS, S.A.: nota final 93,6/100 (9 de 12 KPIs na meta).
+- Remodelações Biedronka (lojas): 200 para uma meta de 250 (nota 80)
+- Novas lojas Hebe na Polónia: 16 para uma meta de 30 (nota 53,3)
+- Novas lojas Pingo Doce: 9 para uma meta de 10 (nota 90)
+Na Jerónimo Martins, o KPI que ficou mais longe do objetivo foi 'Remodelações Biedronka (lojas)', com 50 lojas a faltar em relação à meta.
+O que melhorar primeiro (de acordo com o perfil):
+- Remodelações Biedronka (lojas): Aumentar o número de remodelações Biedronka para atingir a meta de 250 lojas, focando em otimizar o uso do investimento em expansão. "
+Sem verificador,7,True,,False,False,,3,6,4.46,4219,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor,"Jerónimo Martins, SGPS, S.A.: nota final 93,6/100 (9 de 12 KPIs na meta).
+- Remodelações Biedronka (lojas): 200 para uma meta de 250 (nota 80)
+- Novas lojas Hebe na Polónia: 16 para uma meta de 30 (nota 53,3)
+- Novas lojas Pingo Doce: 9 para uma meta de 10 (nota 90)
+Foram remodeladas 200 lojas Biedronka em 2025, e o objetivo era aumentar a presença e a eficiência operacional da marca.
+O que melhorar primeiro (de acordo com o perfil):
+- Remodelações Biedronka (lojas): Aumentar o número de remodelações para atingir a meta de 250 lojas, melhorando a experiência do cliente e a eficiência operacional. "
+Sem verificador,8,True,,True,False,,2,2,3.89,1834,orquestrador > consultor,"Um indicador-chave de desempenho (KPI) é uma métrica usada para avaliar o sucesso de uma organização, atividade, projeto ou processo na conquista de objetivos definidos. Ele fornece um foco para a melhoria estratégica e operacional, apoia a tomada de decisões baseada em evidências e ajuda a identificar e monitorar fatores críticos para o desempenho.
+O que melhorar primeiro (de acordo com o perfil):
+- Eficiência operacional: Implementar processos de monitoramento contínuo da eficiência operacional para identificar áreas de melhoria. [2]
+- Satisfação do cliente: Realizar pesquisas de satisfação periódicas para medir e melhorar a experiência do cliente. [2]
+Fontes:
+[2] Indicador-chave de desempenho – Wikipédia, a enciclopédia livre (https://pt.wikipedia.org/wiki/Indicador-chave_de_desempenho)"
+Sem verificador,9,True,,True,False,,2,6,5.61,3180,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor,"A EDP pode reduzir as emissões específicas de CO2 (âmbito 1+2) ao aumentar a eficiência dos seus ativos e melhorar a gestão dos recursos naturais, como mencionado nos excertos [1] e [2].
+O que melhorar primeiro (de acordo com o perfil):
+- Emissões específicas de CO2 (âmbito 1+2): Implementar estratégias de eficiência energética e gestão sustentável dos recursos naturais, como indicado nos excertos [1] e [2]. 
+- FFO / dívida líquida: Melhorar a eficiência financeira e reduzir custos operacionais para aumentar o FFO / dívida líquida, conforme sugerido nos excertos [1] e [3]. 
+- EBITDA recorrente: Aumentar a eficiência operacional e reduzir custos para melhorar o EBITDA recorrente, conforme sugerido nos excertos [1] e [3]. 
+Fontes:
+[1] Eficácia geral do equipamento – Wikipédia, a enciclopédia livre (https://pt.wikipedia.org/wiki/Efic%C3%A1cia_geral_do_equipamento)
+[2] Objetivo de Desenvolvimento Sustentável 12 – Wikipédia, a enciclopédia livre (https://pt.wikipedia.org/wiki/Objetivo_de_Desenvolvimento_Sustent%C3%A1vel_12)
+[3] BALANCED SCORECARD: PERFORMANCE OF A PRIVATE COLLEGE IN BAGUIO CITY (https://doi.org/10.47760/cognizance.2025.v05i05.044)"
+Sem verificador,10,True,,True,False,,2,6,4.97,3492,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor,"As perspetivas prioritárias no perfil da Jerónimo Martins incluem o crescimento através da abertura e remodelação de lojas, sendo o investimento a primeira prioridade de alocação de capital.
+O que melhorar primeiro (de acordo com o perfil):
+- Remodelações Biedronka (lojas): Aumentar o número de remodelações para atingir a meta de 250 lojas, com base na necessidade de melhorar a eficiência operacional e experiência do cliente. [2]
+- Novas lojas Hebe na Polónia: Implementar estratégias de expansão para atingir a meta de 30 novas lojas, com base na necessidade de aumentar a presença no mercado polaco. [2]
+- Novas lojas Pingo Doce: Acelerar o plano de abertura de novas lojas para atingir a meta de 10 lojas, com base na necessidade de aumentar a presença no mercado português. [2]
+Fontes:
+[2] Continual improvement process - Wikipedia (https://en.wikipedia.org/wiki/Continual_improvement_process)"
+Sem RAG,1,True,,False,False,,3,3,2.14,1016,orquestrador > consultor > verificador,Pode avaliar as folhas de empresas 'edp_kpis_2025.xlsx' e 'jeronimo_martins_kpis_2025.csv'.
+Sem RAG,2,True,,False,False,,3,5,2.99,2497,orquestrador > leitor_folha > orquestrador > consultor > verificador,"A folha da EDP inclui os seguintes KPIs: EBITDA recorrente, Resultado líquido recorrente, Dívida líquida, FFO / dívida líquida, Dívida líquida / EBITDA, Peso das renováveis na produção, Emissões específicas de CO2 (âmbito 1+2) e Dividendo por ação."
+Sem RAG,3,True,,False,False,,3,7,1.97,3158,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador,"EDP – Energias de Portugal, S.A.: nota final 88,9/100 (1 de 8 KPIs na meta).
+- EBITDA recorrente: 5 para uma meta de 5,2 mil M€ (nota 96,2)
+- Resultado líquido recorrente: 1,28 para uma meta de 1,3 mil M€ (nota 98,5)
+- Dívida líquida: 15,4 para uma meta de 15 mil M€ (nota 97,4)
+- FFO / dívida líquida: 21 para uma meta de 22 % (nota 95,5)
+- Dívida líquida / EBITDA: 3,3 para uma meta de 3,2 x (nota 97)
+- Emissões específicas de CO2 (âmbito 1+2): 51 para uma meta de 15 g/kWh (nota 29,4)
+- Dividendo por ação: 0,205 para uma meta de 0,21 € (nota 97,6)
+A nota final da EDP é 88.9."
+Sem RAG,4,True,,False,False,,3,7,2.1,3916,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador,"Jerónimo Martins, SGPS, S.A.: nota final 93,6/100 (9 de 12 KPIs na meta).
+- Remodelações Biedronka (lojas): 200 para uma meta de 250 (nota 80)
+- Novas lojas Hebe na Polónia: 16 para uma meta de 30 (nota 53,3)
+- Novas lojas Pingo Doce: 9 para uma meta de 10 (nota 90)
+A nota final da Jerónimo Martins é 93,6."
+Sem RAG,5,True,,False,False,,4,7,9.94,5337,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador,"O KPI que deve ser melhorado primeiro é 'Emissões específicas de CO2 (âmbito 1+2)', pois tem a maior prioridade (0.1324) e está muito longe da meta, com 36.0 pontos de falta e uma nota de 29.4.
+O que melhorar primeiro (de acordo com o perfil):
+- Emissões específicas de CO2 (âmbito 1+2): Implementar tecnologias de captura e armazenamento de carbono (CCS) e aumentar a produção de energia renovável para reduzir as emissões. 
+- FFO / dívida líquida: Optimizar a gestão de dívida e aumentar o FFO para melhorar a relação com a dívida líquida. 
+- EBITDA recorrente: Aumentar a eficiência operacional e reduzir custos para atingir a meta de EBITDA recorrente. "
+Sem RAG,6,True,,False,False,,4,7,6.19,6228,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador,"Jerónimo Martins, SGPS, S.A.: nota final 93,6/100 (9 de 12 KPIs na meta).
+- Remodelações Biedronka (lojas): 200 para uma meta de 250 (nota 80)
+- Novas lojas Hebe na Polónia: 16 para uma meta de 30 (nota 53,3)
+- Novas lojas Pingo Doce: 9 para uma meta de 10 (nota 90)
+Na Jerónimo Martins, o KPI que ficou mais longe do objetivo foi 'Remodelações Biedronka (lojas)', com 50 lojas a faltar em relação à meta.
+O que melhorar primeiro (de acordo com o perfil):
+- Remodelações Biedronka (lojas): Aumentar o número de remodelações Biedronka para atingir a meta de 250 lojas, focando em otimizar o uso do investimento em expansão. "
+Sem RAG,7,True,,False,False,,4,7,6.33,6203,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador,"Jerónimo Martins, SGPS, S.A.: nota final 93,6/100 (9 de 12 KPIs na meta).
+- Remodelações Biedronka (lojas): 200 para uma meta de 250 (nota 80)
+- Novas lojas Hebe na Polónia: 16 para uma meta de 30 (nota 53,3)
+- Novas lojas Pingo Doce: 9 para uma meta de 10 (nota 90)
+Foram remodeladas 200 lojas Biedronka em 2025, e o objetivo era aumentar a presença e a eficiência operacional da marca.
+O que melhorar primeiro (de acordo com o perfil):
+- Remodelações Biedronka (lojas): Aumentar o número de remodelações para atingir a meta de 250 lojas, melhorando a experiência do cliente e a eficiência operacional. "
+Sem RAG,8,True,,False,False,,4,3,4.9,1766,orquestrador > consultor > verificador,Um indicador-chave de desempenho (KPI) é uma métrica utilizada para medir o progresso em relação a objetivos específicos de uma empresa ou departamento.
+Sem RAG,9,True,,False,False,,4,7,9.44,5299,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador,"A EDP pode reduzir as emissões específicas de CO2 (âmbito 1+2) ao aumentar a produção de energia renovável e melhorar a eficiência energética das suas operações. A empresa já tem um peso elevado de renováveis na produção, mas ainda há espaço para melhorar.
+O que melhorar primeiro (de acordo com o perfil):
+- Emissões específicas de CO2 (âmbito 1+2): Aumentar a produção de energia renovável e otimizar a eficiência energética das instalações. 
+- FFO / dívida líquida: Melhorar a eficiência operacional e reduzir custos para aumentar o FFO. 
+- EBITDA recorrente: Investir em projetos de eletrificação e renováveis para aumentar o EBITDA recorrente. "
+Sem RAG,10,False,,False,False,,4,7,10.62,6696,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador,"As perspetivas prioritárias no perfil da Jerónimo Martins incluem crescer com abertura e remodelação de lojas, sendo o investimento a primeira prioridade de alocação de capital.
+O que melhorar primeiro (de acordo com o perfil):
+- Remodelações Biedronka (lojas): Aumentar o número de remodelações para atingir a meta de 250 lojas, já que atualmente estão em 200. 
+- Novas lojas Hebe na Polónia: Incrementar o número de novas lojas Hebe na Polónia para atingir a meta de 30 lojas, já que atualmente estão em 16. 
+- Novas lojas Pingo Doce: Aumentar o número de novas lojas Pingo Doce para atingir a meta de 10 lojas, já que atualmente estão em 9. "
