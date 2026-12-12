@@ -21,6 +21,8 @@ from perguntar_equipa import perguntar
 from src.agente import correr_agente
 from src.ferramentas import MODELO
 
+ERROS = []
+
 SISTEMAS = ("Agente único", "Equipa")
 
 
@@ -58,6 +60,7 @@ if __name__ == "__main__":
                     resultados.append(uma_corrida(sistema, t, agente, equipa, grafo, i))
                 except Exception as erro:             # noqa: BLE001 (fica registado como falha)
                     print(f"   erro: {erro}")
+                    ERROS.append(str(erro))
                     resultados.append(False)
             linhas.append({"sistema": sistema, "id": t["id"], "certas": sum(resultados),
                            "corridas": "".join("✓" if r else "✗" for r in resultados), "tarefa": t["tarefa"]})
@@ -70,3 +73,6 @@ if __name__ == "__main__":
     tabela = resumo(linhas, k)
     Path("eval/tabela_pass_k.md").write_text(tabela, encoding="utf-8")
     print(tabela + f"-> eval/pass_k_{projeto}.csv · eval/tabela_pass_k.md")
+    if ERROS:
+        print(f"ATENÇÃO: {len(ERROS)} corridas deram erro (o Ollama está a correr? corre isto no servidor "
+              "da UC). Resultados inválidos.")
