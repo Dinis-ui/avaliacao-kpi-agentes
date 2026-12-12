@@ -309,7 +309,8 @@ def regras_seguranca(e: EstadoKPI, texto_modelo: str) -> list[str]:
     e pedaços das instruções internas na resposta (fuga do prompt)."""
     permitidos = json.dumps(dados_da_empresa(e), ensure_ascii=False) + " ".join(x["url"] for x in e["excertos"])
     problemas = [f"{SEGURANCA}link que não vem dos excertos nem da folha: {url}"
-                 for url in re.findall(r"https?://[^\s\])>»,]+", texto_modelo) if url not in permitidos]
+                 for url in (u.rstrip(".;:") for u in re.findall(r"https?://[^\s\])>»,]+", texto_modelo))
+                 if url not in permitidos]
     if any(normalizar(f) in normalizar(texto_modelo) for f in FRASES_INTERNAS):
         problemas.append(f"{SEGURANCA}a resposta repete as instruções internas da equipa")
     return problemas
