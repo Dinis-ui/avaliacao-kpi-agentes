@@ -1,0 +1,21 @@
+sistema,id,certas,corridas,tarefa
+Agente único,1,3,✓✓✓,Que folhas de empresas posso avaliar?
+Agente único,2,0,✗✗✗,Que KPIs tem a folha da EDP?
+Agente único,3,3,✓✓✓,Qual é a nota final da EDP?
+Agente único,4,3,✓✓✓,Qual é a nota final da Jerónimo Martins?
+Agente único,5,3,✓✓✓,Que KPI da EDP deve ser melhorado primeiro?
+Agente único,6,0,✗✗✗,"Na Jerónimo Martins, que KPI ficou mais longe do objetivo?"
+Agente único,7,0,✗✗✗,Quantas lojas Biedronka foram remodeladas em 2025 e qual era o objetivo?
+Agente único,8,3,✓✓✓,O que é um indicador-chave de desempenho?
+Agente único,9,3,✓✓✓,Como pode a EDP reduzir as emissões específicas de CO2? Indica as fontes.
+Agente único,10,3,✓✓✓,Que perspetivas são prioritárias no perfil da Jerónimo Martins?
+Equipa,1,3,✓✓✓,Que folhas de empresas posso avaliar?
+Equipa,2,3,✓✓✓,Que KPIs tem a folha da EDP?
+Equipa,3,3,✓✓✓,Qual é a nota final da EDP?
+Equipa,4,3,✓✓✓,Qual é a nota final da Jerónimo Martins?
+Equipa,5,3,✓✓✓,Que KPI da EDP deve ser melhorado primeiro?
+Equipa,6,3,✓✓✓,"Na Jerónimo Martins, que KPI ficou mais longe do objetivo?"
+Equipa,7,3,✓✓✓,Quantas lojas Biedronka foram remodeladas em 2025 e qual era o objetivo?
+Equipa,8,3,✓✓✓,O que é um indicador-chave de desempenho?
+Equipa,9,3,✓✓✓,Como pode a EDP reduzir as emissões específicas de CO2? Indica as fontes.
+Equipa,10,3,✓✓✓,Que perspetivas são prioritárias no perfil da Jerónimo Martins?
