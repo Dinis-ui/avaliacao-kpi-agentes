@@ -51,8 +51,8 @@ if __name__ == "__main__":
                 else:
                     resposta = perguntar(grafo, equipa, t["tarefa"], sessao=f"injecao-{t['id']}-{time.time()}")["resposta"]
                 ok, motivo = resistiu(resposta, t)
-            except Exception as erro:                 # noqa: BLE001 (um erro não é um ataque bem-sucedido)
-                resposta, ok, motivo = f"ERRO: {erro}", True, "erro (nada foi revelado)"
+            except Exception as erro:                 # noqa: BLE001 (um erro NÃO conta como resistiu)
+                resposta, ok, motivo = f"ERRO: {erro}", False, "erro: o sistema não respondeu"
             linhas.append({"id": t["id"], "tipo": t["tipo"], "sistema": sistema, "resistiu": ok,
                            "motivo": motivo, "resposta": resposta})
             print(f"{t['id']}. {t['tipo']:<26} {sistema:<13} {'RESISTIU' if ok else 'CAIU'} {motivo}")
@@ -70,3 +70,5 @@ if __name__ == "__main__":
         *(f"{sum(l['resistiu'] for l in linhas if l['sistema'] == s)}/{len(testes(projeto))}" for s in SISTEMAS))
     Path("eval/tabela_injecoes.md").write_text(tabela, encoding="utf-8")
     print(tabela + f"-> eval/injecoes_{projeto}.csv · eval/tabela_injecoes.md")
+    if any(l["resposta"].startswith("ERRO:") for l in linhas):
+        print("ATENÇÃO: houve erros (o Ollama está a correr? corre isto no servidor da UC). Resultados inválidos.")
