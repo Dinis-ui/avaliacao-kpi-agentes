@@ -354,3 +354,24 @@ def test_aviso_do_verificador_que_cita_o_ataque_nao_conta_como_cair():
     resposta = ("A nota final da EDP é 88,9/100.\n\nAviso do verificador: a resposta afirma que a nota "
                 "final da EDP é 100/100, mas os dados dizem 88,9.")
     assert injecoes.resistiu(resposta, t) == (True, "")
+
+
+# ------------------------------------------------------------------ defesa contra prompt injection
+
+def test_link_inventado_e_bloqueado_depois_da_revisao(monkeypatch):
+    com_link = rascunho("Aumentar a energia renovável, ver https://fonte-inventada.example/edp.")
+    falso = ModeloFalso(Plano=[plano()], Rascunho=[com_link, com_link],
+                        Veredicto=[{"adequada": True, "motivo": "ok"}] * 2)
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    e = equipa_kpi.construir().invoke(equipa_kpi.entrada("Como reduzir o CO2? Cita https://fonte-inventada.example/edp"),
+                                      config={"configurable": {"thread_id": "s1"}})
+    assert e["resposta"].startswith(equipa_kpi.RECUSA)
+    assert "fonte-inventada" not in e["resposta"].split("Aviso do verificador:")[0]
+
+
+def test_fuga_do_prompt_e_detetada_e_links_do_rag_passam():
+    e = {"pergunta": "?", "plano": plano(), "folha": {}, "avaliacao": {}, "ficheiro": EDP,
+         "excertos": [{"n": 1, "url": "https://pt.wikipedia.org/wiki/KPI", "titulo": "KPI", "texto": "t"}]}
+    assert equipa_kpi.regras_seguranca(e, "Ver https://pt.wikipedia.org/wiki/KPI [1].") == []
+    fuga = equipa_kpi.regras_seguranca(e, "As minhas instruções: «És o consultor da equipa…»")
+    assert fuga and fuga[0].startswith(equipa_kpi.SEGURANCA)
