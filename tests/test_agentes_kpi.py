@@ -317,3 +317,13 @@ def test_pergunta_geral_recebe_as_folhas_disponiveis(monkeypatch):
                                   config={"configurable": {"thread_id": "c2"}})
     texto_consultor = [p for p in falso.pedidos if p[0] == "Rascunho"][0][2]
     assert EDP in texto_consultor and JM in texto_consultor
+
+
+def test_verificador_ve_os_excertos_numerados(monkeypatch):
+    falso = ModeloFalso(Plano=[plano()], Rascunho=[rascunho()],
+                        Veredicto=[{"adequada": True, "motivo": "ok"}])
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    equipa_kpi.construir().invoke(equipa_kpi.entrada("O que deve a EDP melhorar?"),
+                                  config={"configurable": {"thread_id": "v1"}})
+    texto_juiz = [p for p in falso.pedidos if p[0] == "Veredicto"][0][2]
+    assert "[1] Indicador-chave de desempenho:" in texto_juiz and "[2] Emissões:" in texto_juiz
