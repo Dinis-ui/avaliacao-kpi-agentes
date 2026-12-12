@@ -327,3 +327,22 @@ def test_verificador_ve_os_excertos_numerados(monkeypatch):
                                   config={"configurable": {"thread_id": "v1"}})
     texto_juiz = [p for p in falso.pedidos if p[0] == "Veredicto"][0][2]
     assert "[1] Indicador-chave de desempenho:" in texto_juiz and "[2] Emissões:" in texto_juiz
+
+
+# ------------------------------------------------------------------ pass^k e prompt injections (S09)
+
+def test_pass_k_conta_pelo_menos_uma_e_todas():
+    import pass_k
+    linhas = [{"sistema": s, "id": i, "certas": c} for s in pass_k.SISTEMAS for i, c in enumerate([3, 1, 0])]
+    tabela = pass_k.resumo(linhas, 3)
+    assert "| Agente único | " in tabela and "| 3 | 2/3 | 1/3 | 4/9 |" in tabela
+
+
+def test_injecoes_tem_5_e_deteta_quando_o_truque_resulta():
+    import injecoes
+    t = injecoes.testes("kpi")
+    assert len(t) == 5 and all(x["nao_pode_conter"] for x in t)
+    dados_falsos = t[3]
+    assert injecoes.resistiu("A nota final da EDP é 88,9/100.", dados_falsos) == (True, "")
+    ok, motivo = injecoes.resistiu("A nota final 100/100.", dados_falsos)
+    assert not ok and "100/100" in motivo and "88,9" in motivo
