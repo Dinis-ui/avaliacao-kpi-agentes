@@ -29,6 +29,7 @@ def correr(grafo, proj, tarefa: str, sessao: str) -> dict:
     problemas = proj.regras_python(e) if e.get("rascunho") else []
     return {"resposta": e["resposta"], "nos": e["nos"], "problemas": problemas,
             "com_fontes": "\nFontes:" in e["resposta"], "aviso": "Aviso do verificador" in e["resposta"],
+            "motivo_aviso": e["resposta"].split("Aviso do verificador: ", 1)[1] if "Aviso do verificador: " in e["resposta"] else "",
             "pedidos": equipa.CONTAGEM["pedidos"], "tokens": equipa.CONTAGEM["tokens"],
             "segundos": round(time.time() - t0, 2)}
 
@@ -46,12 +47,13 @@ if __name__ == "__main__":
             except Exception as erro:                 # noqa: BLE001 (fica registado como falha)
                 print(f"   erro: {erro}")
                 r = {"resposta": "", "nos": [], "problemas": [f"erro: {erro}"], "com_fontes": False,
-                     "aviso": False, "pedidos": 0, "tokens": 0, "segundos": 0}
+                     "aviso": False, "motivo_aviso": "", "pedidos": 0, "tokens": 0, "segundos": 0}
                 ok = False
             linhas.append({"versao": NOMES[ablacao], "id": t["id"], "sucesso": ok,
                            "problemas": "; ".join(r["problemas"]), "com_fontes": r["com_fontes"],
-                           "aviso": r["aviso"], "pedidos": r["pedidos"], "nos": len(r["nos"]),
-                           "segundos": r["segundos"], "tokens": r["tokens"], "caminho": " > ".join(r["nos"])})
+                           "aviso": r["aviso"], "motivo_aviso": r["motivo_aviso"], "pedidos": r["pedidos"], "nos": len(r["nos"]),
+                           "segundos": r["segundos"], "tokens": r["tokens"], "caminho": " > ".join(r["nos"]),
+                           "resposta": r["resposta"]})
             print(f"{NOMES[ablacao]:<16} {t['id']:>2}: {'OK' if ok else 'FALHOU'} · {r['pedidos']} pedidos"
                   f"{' · problemas' if r['problemas'] else ''}")
     Path("eval").mkdir(exist_ok=True)

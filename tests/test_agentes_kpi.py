@@ -284,3 +284,36 @@ def test_ablacao_sem_rag_nao_pesquisa_nem_cita(monkeypatch):
 def test_ablacao_desconhecida_da_erro():
     with pytest.raises(ValueError):
         equipa_kpi.construir(ablacao="sem_tudo")
+
+
+# ------------------------------------------------------------------ correções depois da ablação
+
+def test_marca_do_perfil_liga_a_empresa():
+    folhas = [EDP, JM]
+    assert equipa_kpi.empresa_na_pergunta("Quantas lojas Biedronka foram remodeladas?", folhas) == JM
+    assert equipa_kpi.empresa_na_pergunta("Como vai o Pingo Doce?", folhas) == JM
+    assert equipa_kpi.empresa_na_pergunta("O que é um indicador-chave de desempenho?", folhas) == ""
+
+
+def test_numeros_da_pergunta_nao_sao_inventados(monkeypatch):
+    resposta = {"resposta": "Em 2025 foram remodeladas 200 lojas Biedronka; o objetivo era 250.",
+                "recomendacoes": []}
+    falso = ModeloFalso(Plano=[plano(JM, avaliacao=False, recomendacoes=False)], Rascunho=[resposta],
+                        Veredicto=[{"adequada": True, "motivo": "ok"}])
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    e = equipa_kpi.construir().invoke(
+        equipa_kpi.entrada("Quantas lojas Biedronka foram remodeladas em 2025 e qual era o objetivo?"),
+        config={"configurable": {"thread_id": "c1"}})
+    assert e["ficheiro"] == JM and "leitor_folha" in e["nos"]
+    assert e["problemas"] == [] and "Aviso" not in e["resposta"]
+
+
+def test_pergunta_geral_recebe_as_folhas_disponiveis(monkeypatch):
+    falso = ModeloFalso(Plano=[plano("", avaliacao=False, recomendacoes=False)],
+                        Rascunho=[{"resposta": "Pode avaliar a EDP e a Jerónimo Martins.", "recomendacoes": []}],
+                        Veredicto=[{"adequada": True, "motivo": "ok"}])
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    equipa_kpi.construir().invoke(equipa_kpi.entrada("Que folhas de empresas posso avaliar?"),
+                                  config={"configurable": {"thread_id": "c2"}})
+    texto_consultor = [p for p in falso.pedidos if p[0] == "Rascunho"][0][2]
+    assert EDP in texto_consultor and JM in texto_consultor
