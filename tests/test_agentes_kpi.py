@@ -252,3 +252,35 @@ def test_tarefas_tem_10_e_formato_certo():
     tarefas = [json.loads(l) for l in linhas]
     nomes = {f.__name__ for f in FERRAMENTAS}
     assert len(tarefas) == 10 and all(set(t["ferramentas"]) <= nomes and t["contem"] for t in tarefas)
+
+
+# ------------------------------------------------------------------ ablação (S09)
+
+def test_ablacao_sem_verificador_sai_logo_do_consultor(monkeypatch):
+    falso = ModeloFalso(Plano=[plano()], Rascunho=[rascunho("Reduzir as emissões para 12,5 g/kWh.")])
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    e = equipa_kpi.construir(ablacao="sem_verificador").invoke(
+        equipa_kpi.entrada("O que deve a EDP melhorar?"), config={"configurable": {"thread_id": "a1"}})
+    assert e["nos"][-1] == "consultor" and "verificador" not in e["nos"]
+    assert [p[0] for p in falso.pedidos] == ["Plano", "Rascunho"]              # sem Veredicto
+    assert equipa_kpi.regras_python(e)                       # o número inventado ficou na resposta
+
+
+def test_ablacao_sem_rag_nao_pesquisa_nem_cita(monkeypatch):
+    pesquisas = []
+    monkeypatch.setattr(fk, "procurar", lambda consulta, k: pesquisas.append(consulta) or EXCERTOS[:k])
+    sem_fontes = {"resposta": "A EDP deve reduzir as emissões.",
+                  "recomendacoes": [{"kpi": "Emissões específicas de CO2 (âmbito 1+2)",
+                                     "acao": "Aumentar a energia renovável.", "fontes": []}]}
+    falso = ModeloFalso(Plano=[plano()], Rascunho=[sem_fontes],
+                        Veredicto=[{"adequada": True, "motivo": "ok"}])
+    monkeypatch.setattr(equipa_kpi, "pedir_estruturado", falso)
+    e = equipa_kpi.construir(ablacao="sem_rag").invoke(
+        equipa_kpi.entrada("O que deve a EDP melhorar?"), config={"configurable": {"thread_id": "a2"}})
+    assert pesquisas == [] and e["excertos"] == [] and "Fontes:" not in e["resposta"]
+    assert e["nos"][-1] == "verificador"
+
+
+def test_ablacao_desconhecida_da_erro():
+    with pytest.raises(ValueError):
+        equipa_kpi.construir(ablacao="sem_tudo")

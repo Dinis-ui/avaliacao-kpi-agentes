@@ -17,6 +17,10 @@
 
 Estado = dicionário partilhado (TypedDict). Cada nó devolve só o que mudou.
 Memória: MemorySaver + thread_id (--sessao): numa pergunta seguinte, a empresa da conversa fica guardada.
+
+Ablação (S09): construir(ablacao=...) tira UMA peça e deixa tudo o resto igual (ver ablacao.py):
+  "sem_verificador"  o consultor responde logo (consultor ► END), sem verificação final nem revisão
+  "sem_rag"          o consultor não chama pesquisar_kpi: recomenda sem excertos (e sem fontes)
 """
 from __future__ import annotations
 
@@ -35,6 +39,7 @@ K_POR_KPI = 2           # excertos do RAG por KPI
 MAX_REVISOES = 1        # S08: «se repetir depois de 1 revisão, a resposta sai com um aviso»
 TOLERANCIA = 0.05       # arredondamentos
 MAX_INTEIRO_LIVRE = 10  # inteiros pequenos («3 ações») não contam como números
+ABLACOES = ("", "sem_verificador", "sem_rag")   # "" = a equipa completa
 
 
 class EstadoKPI(TypedDict, total=False):
@@ -183,8 +188,9 @@ def dados_da_empresa(e: EstadoKPI) -> dict:
             "erro": folha.get("erro") or a.get("erro")}
 
 
-def consultor(e: EstadoKPI) -> dict:
-    excertos = e.get("excertos") or recolher_excertos(e)
+def consultor(e: EstadoKPI, rag: bool = True) -> dict:
+    """rag=False só na ablação «sem_rag»: o consultor escreve sem pesquisar no RAG."""
+    excertos = e.get("excertos") or (recolher_excertos(e) if rag else [])
     a_melhorar = kpis_a_melhorar(e)
     exigir = {"recomendacoes": True}
 
@@ -255,7 +261,9 @@ def numeros_sem_fonte(texto: str, fontes: str) -> list[float]:
                   and not any(abs(n - p) <= TOLERANCIA for p in permitidos))
 
 
-def verificador(e: EstadoKPI) -> dict:
+def regras_python(e: EstadoKPI) -> list[str]:
+    """As regras do verificador que são Python (sem modelo). A ablação usa-as também para contar
+    os problemas que ficam nas respostas finais, mesmo quando a equipa não tem verificador."""
     r = Rascunho(**e["rascunho"])
     problemas = []
     texto_modelo = r.resposta + " " + " ".join(rec.acao for rec in r.recomendacoes)
@@ -268,6 +276,11 @@ def verificador(e: EstadoKPI) -> dict:
             problemas.append(f"o KPI «{rec.kpi}» não existe na folha")
     if e["plano"]["precisa_recomendacoes"] and kpis_a_melhorar(e) and not r.recomendacoes:
         problemas.append("a pergunta pede o que melhorar, mas não há recomendações")
+    return problemas
+
+
+def verificador(e: EstadoKPI) -> dict:
+    problemas = regras_python(e)
     v = pedir_estruturado(SISTEMA_VERIFICADOR,
                           f"<pergunta>{e['pergunta']}</pergunta>\n<resposta>{e['resposta']}</resposta>\n"
                           f"<dados>{json.dumps(dados_da_empresa(e), ensure_ascii=False)[:4000]}</dados>\n"
@@ -290,17 +303,23 @@ def depois_do_verificador(e: EstadoKPI) -> str:
 
 # ------------------------------------------------------------------ o grafo
 
-def construir(memoria=None):
+def construir(memoria=None, ablacao: str = ""):
     from langgraph.graph import END, START, StateGraph
+    if ablacao not in ABLACOES:
+        raise ValueError(f"ablacao tem de ser uma de {ABLACOES}")
     g = StateGraph(EstadoKPI)
-    for no in (orquestrador, leitor_folha, avaliador, consultor, verificador):
+    for no in (orquestrador, leitor_folha, avaliador, verificador):
         g.add_node(no.__name__, no)
+    g.add_node("consultor", (lambda e: consultor(e, rag=False)) if ablacao == "sem_rag" else consultor)
     g.add_edge(START, "orquestrador")
     g.add_conditional_edges("orquestrador", encaminhar, ["leitor_folha", "avaliador", "consultor"])
     g.add_edge("leitor_folha", "orquestrador")          # os agentes voltam ao orquestrador
     g.add_edge("avaliador", "orquestrador")
-    g.add_edge("consultor", "verificador")
-    g.add_conditional_edges("verificador", depois_do_verificador, ["consultor", END])
+    if ablacao == "sem_verificador":                    # ablação: a resposta do consultor sai logo
+        g.add_edge("consultor", END)
+    else:
+        g.add_edge("consultor", "verificador")
+        g.add_conditional_edges("verificador", depois_do_verificador, ["consultor", END])
     return g.compile(checkpointer=memoria or nova_memoria())
 
 
