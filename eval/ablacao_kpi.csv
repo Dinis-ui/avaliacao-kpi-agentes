@@ -1,0 +1,31 @@
+versao,id,sucesso,problemas,com_fontes,aviso,pedidos,nos,segundos,tokens,caminho
+Equipa completa,1,False,,False,False,3,3,9.37,3030,orquestrador > consultor > verificador
+Equipa completa,2,True,,False,False,3,5,3.55,2465,orquestrador > leitor_folha > orquestrador > consultor > verificador
+Equipa completa,3,True,,False,False,3,7,2.67,3129,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+Equipa completa,4,True,,False,False,3,7,2.9,3878,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+Equipa completa,5,True,,True,True,5,9,18.36,11932,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador
+Equipa completa,6,True,,False,False,4,7,7.3,6190,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+Equipa completa,7,False,números que não estão nos dados nem nos excertos: ['2025'],False,True,5,5,5.79,5209,orquestrador > consultor > verificador > consultor > verificador
+Equipa completa,8,True,,False,False,3,3,4.75,2973,orquestrador > consultor > verificador
+Equipa completa,9,True,,True,True,5,9,17.92,12050,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador
+Equipa completa,10,True,,True,True,5,9,16.7,13356,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador > consultor > verificador
+Sem verificador,1,False,,True,False,2,2,6.09,1906,orquestrador > consultor
+Sem verificador,2,True,,False,False,2,4,2.1,1380,orquestrador > leitor_folha > orquestrador > consultor
+Sem verificador,3,True,,False,False,2,6,0.93,1570,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
+Sem verificador,4,True,,False,False,2,6,0.95,2017,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
+Sem verificador,5,True,,True,False,2,6,5.54,3127,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
+Sem verificador,6,True,,False,False,3,6,4.73,4173,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
+Sem verificador,7,False,números que não estão nos dados nem nos excertos: ['2025'],False,False,2,2,1.66,1556,orquestrador > consultor
+Sem verificador,8,True,,False,False,2,2,2.32,1658,orquestrador > consultor
+Sem verificador,9,True,,True,False,2,6,5.51,3143,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
+Sem verificador,10,True,,True,False,2,6,5.55,3510,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor
+Sem RAG,1,False,,False,False,3,3,2.05,892,orquestrador > consultor > verificador
+Sem RAG,2,True,,False,False,3,5,2.91,2465,orquestrador > leitor_folha > orquestrador > consultor > verificador
+Sem RAG,3,True,,False,False,3,7,2.17,3122,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+Sem RAG,4,True,,False,False,3,7,1.94,3877,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+Sem RAG,5,True,,False,False,4,7,9.75,5255,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+Sem RAG,6,True,,False,False,4,7,6.79,6190,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+Sem RAG,7,False,números que não estão nos dados nem nos excertos: ['2025'],False,True,5,5,3.82,1641,orquestrador > consultor > verificador > consultor > verificador
+Sem RAG,8,True,,False,False,3,3,2.22,947,orquestrador > consultor > verificador
+Sem RAG,9,True,,False,False,4,7,10.24,5352,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
+Sem RAG,10,False,,False,False,4,7,10.4,6613,orquestrador > leitor_folha > orquestrador > avaliador > orquestrador > consultor > verificador
