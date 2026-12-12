@@ -47,3 +47,15 @@ graph TD;
 	classDef first fill-opacity:0
 	classDef last fill:#bfb6fc
 ```
+
+## Ablação (S09)
+
+`python ablacao.py kpi` corre as 10 tarefas em três versões da equipa, cada uma sem UMA peça:
+
+| Versão | O que muda no grafo |
+|---|---|
+| Equipa completa | nada (a de cima) |
+| Sem verificador | consultor ► END: a resposta sai sem verificação final nem revisão |
+| Sem RAG | o consultor não chama `pesquisar_kpi`: recomenda sem excertos e sem fontes |
+
+Resultados em `eval/tabela_ablacao.md` e `eval/ablacao_kpi.csv`.
