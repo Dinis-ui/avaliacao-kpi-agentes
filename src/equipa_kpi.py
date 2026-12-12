@@ -298,12 +298,17 @@ def regras_python(e: EstadoKPI) -> list[str]:
     return problemas
 
 
+def texto_dos_excertos(excertos: list[dict]) -> str:
+    """Os excertos como o consultor os viu: «[n] título: texto», para o juiz ligar cada [n] à sua fonte."""
+    return "\n".join(f"[{x['n']}] {x['titulo']}: {x['texto']}" for x in excertos)
+
+
 def verificador(e: EstadoKPI) -> dict:
     problemas = regras_python(e)
     v = pedir_estruturado(SISTEMA_VERIFICADOR,
                           f"<pergunta>{e['pergunta']}</pergunta>\n<resposta>{e['resposta']}</resposta>\n"
                           f"<dados>{json.dumps(dados_da_empresa(e), ensure_ascii=False)[:4000]}</dados>\n"
-                          f"<excertos>{' '.join(x['texto'] for x in e['excertos'])[:4000]}</excertos>",
+                          f"<excertos>{texto_dos_excertos(e['excertos'])[:4000]}</excertos>",
                           Veredicto)
     if not v.adequada:
         problemas.append(f"resposta não adequada: {v.motivo}")
