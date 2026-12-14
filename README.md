@@ -95,28 +95,25 @@ Os resultados de cada tarefa estão nos ficheiros `.csv` da pasta `eval/`.
 
 Precisa de Python 3.12 e do [Ollama](https://ollama.com) com os modelos `qwen3:8b` e `bge-m3`.
 
+Reproduzir em 8 comandos:
+
 ```bash
 uv venv -p 3.12 && source .venv/bin/activate
 uv pip install torch --index-url https://download.pytorch.org/whl/cpu
 uv pip install -r requirements.txt
 ollama pull qwen3:8b && ollama pull bge-m3
-
-# Testes (sem Ollama nem rede)
-pytest -q
-
-# Base de conhecimento: documentos do scraper em data/raw/web/kpi/documentos.jsonl
-python -m src.web_docs preparar
+pytest -q                                   # testes, sem Ollama nem rede
+python -m src.web_docs preparar             # documentos do scraper em data/raw/web/kpi/documentos.jsonl
 python -m src.web_docs indexar bge_m3
-
-# Perguntar
-python perguntar_agente.py kpi "Qual é a nota final da EDP e o que deve melhorar primeiro?"
 python perguntar_equipa.py kpi "Qual é a nota final da EDP e o que deve melhorar primeiro?"
-python perguntar_equipa.py kpi --conversa --sessao demo    # conversa com memória
+```
 
-# Ferramentas e servidor MCP (sem Ollama)
-python cliente_mcp.py kpi avaliar_empresa ficheiro=edp_kpis_2025.xlsx
+Outros comandos:
 
-# Avaliação
+```bash
+python perguntar_agente.py kpi "Qual é a nota final da EDP?"    # agente único
+python perguntar_equipa.py kpi --conversa --sessao demo          # conversa com memória
+python cliente_mcp.py kpi avaliar_empresa ficheiro=edp_kpis_2025.xlsx   # servidor MCP, sem Ollama
 python avaliar_agente.py kpi    # eval/metrica_s5.md
 python comparar_s6.py kpi       # eval/tabela_s6.md
 python ablacao.py kpi           # eval/tabela_ablacao.md
