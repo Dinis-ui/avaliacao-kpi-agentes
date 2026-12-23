@@ -9,8 +9,11 @@ Todos os números foram copiados das fontes abaixo, sem cálculos. Os pesos são
 - Perfil e metas do Plano de Negócios 2026-28 (6/11/2025):
   https://edp.com/en/media/edp-presents-2026-28-business-plan-leveraging-secular-electrification-investment-opportunity
 - Confirmação de valores de 2025: https://www.rtp.pt/noticias/economia/lucro-da-edp-sobe-44-para-1150-milhoes_n1721580
-- A CONFIRMAR à mão no PDF: emissões de CO2 (51 g/kWh em 2025, meta 15 em 2028, lidos num gráfico) e
-  dividendo de 2025 (0,205 € ou 0,20 €).
+- Confirmado no PDF da apresentação a investidores (23/12/2026):
+  - Emissões específicas de CO2 (âmbito 1+2): 51 g/kWh em 2025 e meta de 15 g/kWh em 2028, página 44 do PDF
+    (diapositivo 51, «ESG leadership»).
+  - Dividendo por ação de 2025: 0,205 €, página 59 do PDF (diapositivo 66; 0,20 € era a guidance) e página 68
+    (2024: 0,20 €; 2025: 0,205 €, sujeito à aprovação da assembleia geral).
 
 ## Jerónimo Martins (`jeronimo_martins_kpis_2025.csv`)
 - Valores de 2025: comunicado de resultados de 18/3/2026,
