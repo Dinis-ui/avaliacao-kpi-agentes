@@ -7,7 +7,7 @@ Lugar no mapa de tipos de RAG: **RAG estruturado (text-to-SQL)**, numa passagem.
 para ser agêntico: um ciclo executor → escritor de SQL que corrige com a mensagem de erro, e
 um planeador que decide se precisa de recuperar (o grafo multiagente do Checkpoint 2).
 
-## Correr no servidor da UC (VPN + `ssh aNNNNN@10.2.0.102`)
+## Correr no servidor da UC (com Ollama)
 
 ```bash
 cd rag-56356-bi-copilot && uv venv -p 3.12 && source .venv/bin/activate
