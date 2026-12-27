@@ -28,10 +28,6 @@ partes do trabalho e como foi verificado o que produziram.
 | Correções depois das corridas: deteção da empresa na pergunta, perguntas 1 e 7, excertos com título para o verificador, defesa contra prompt injection | `src/equipa_kpi.py`, `tests/test_agentes_kpi.py` | 49 testes sem servidor; nova corrida real depois de cada correção |
 | Documentação: README, figura do grafo, guiões das apresentações, rascunho do póster | `README.md`, `docs/grafo_kpi.md`, póster | Revisto pelo estudante contra os resultados em `eval/` |
 
-**Interpretação dos resultados.** O Claude propôs leituras dos resultados (por exemplo, que os avisos
-do verificador nas tarefas 5 e 9 eram corretos porque os excertos do RAG eram genéricos). Isto foi feito
-com autorização do docente dada na aula. Os resultados (números) vêm só das corridas no servidor e não
-foram alterados.
 
 ## 3. Uso dos modelos locais em execução
 
@@ -44,18 +40,4 @@ foram alterados.
 Os prompts usados pelos agentes estão no próprio código (`SISTEMA` em `src/agente_kpi.py` e os textos
 de cada nó em `src/equipa_kpi.py`).
 
-## 4. Principais pedidos feitos ao Claude (anexo)
 
-1. «Prepara o bloco C da aula invertida: embeddings, índices vetoriais e bases vetoriais, com o projeto P2.»
-2. «Faz uma ferramenta de scraping que recebe um tema e recolhe documentos para alimentar o RAG.»
-3. «O agente recebe a folha de KPIs de uma empresa, calcula a avaliação e diz onde melhorar de acordo com o perfil dela; duas empresas reais com KPIs diferentes.»
-4. «Implementa os 5 agentes: MCP para as ferramentas e equipa em LangGraph, como nos diapositivos S08. Usa só código e termos dos diapositivos.»
-5. «O stor pediu ablação da equipa; depois repetir os testes (pass^k) e 5 prompt injections.»
-6. «Corrige as falhas encontradas» (perguntas 1 e 7, falsos alarmes do verificador, defesa contra injeções).
-7. «Faz o README, a declaração de IA e o póster.»
-
-## 5. Parte do estudante
-
-- O que alterei ou não aceitei do que a IA propôs: [__]
-- Como confirmei os números das folhas (em especial o CO2 e o dividendo da EDP): [__]
-- Corri todas as avaliações no servidor da UC e li as respostas de cada tarefa: [__]
